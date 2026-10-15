@@ -1,0 +1,73 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build output
+dist/
+build/
+tmp/
+temp/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+.npm/
+.eslintcache
+.stylelintcache
+
+# Debug files
+*.tsbuildinfo
+
+# OS-specific files
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Optional: Ignore test results
+test-results/
+
+
+Why these rules?
+
+node_modules/ – Dependencies are installed via npm/yarn/pnpm, not stored in Git.
+dist/ / build/ – Compiled output should be regenerated from source.
+.env – Keeps sensitive credentials out of version control.
+Logs & cache – Prevents clutter from temporary files.
+IDE/OS files – Avoids committing local editor configs and system artifacts.
