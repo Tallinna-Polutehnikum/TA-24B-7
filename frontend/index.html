@@ -25,6 +25,21 @@
   <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top">
   ↑
 </button>
+<div class="add-movie">
+  <h2>Add New Movie</h2>
+  <p>Title:</p>
+  <input v-model="newMovie.title" />
+  <p>Year:</p>
+  <input v-model="newMovie.year" />
+  <p>Genre:</p>
+  <input v-model="newMovie.genre" />
+  <p>Director:</p>
+  <input v-model="newMovie.director" />
+  <p>Description:</p>
+  <input v-model="newMovie.description" />
+  <p>Image URL:</p>
+  <input v-model="newMovie.image" />
+  <button v-on:click='movies.push(newMovie)'>Add Movie</button>
 </div>
 </body>
 </html>

@@ -1,6 +1,14 @@
 new Vue({
   el: '#app',
   data: {
+    newMovie: {
+      title: '',
+      year: '',
+      genre: '',
+      director: '',
+      description: '',
+      image: ''
+    },
     movies: [
       {
         title: 'The Shawshank Redemption',

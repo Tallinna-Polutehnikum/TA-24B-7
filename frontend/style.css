@@ -48,3 +48,35 @@ p {
     font-size: 18px;
 }
 
+input {
+    background: #242428;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 15px;
+}
+.add-movie h2 {
+    font-size: 28px;
+    border-left: 5px solid #4ded1c;
+    padding-left: 15px;
+}
+.add-movie input {
+    background: #242428;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 15px;
+    margin-bottom: 10px;
+    width: 30%;
+}
+.add-movie button {
+    background: #15a36d;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 14px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
