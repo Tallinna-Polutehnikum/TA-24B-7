@@ -18,3 +18,36 @@ h2 {
     border-left: 5px solid #ed1c24;
     padding-left: 15px;
 }
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #ed1c24;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover {
+    background: #ed1c24;
+    transform: translateY(-3px);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+p {
+    color: #dadada;
+    font-size: 18px;
+}
+
