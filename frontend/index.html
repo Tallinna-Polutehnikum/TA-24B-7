@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>smth</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js" defer></script>
+    <script src="./script.js" defer></script>
+</head>
+<body>    
+    <form method="POST">
+    </form>
+    <div id="app">
+  <div v-for="movie in movies">
+    <h2>{{ movie.title }} ({{ movie.year }})</h2>
+    <p><strong>Genre:</strong> {{ movie.genre }}</p>
+    <p><strong>Director:</strong> {{ movie.director }}</p>
+    <p>{{ movie.description }}</p>
+    <hr>
+  </div>
+</div>
+</body>
+</html>
