@@ -1,7 +1,10 @@
 # Cinema
 
-A simple cinema-themed movie catalog built with HTML, CSS, and Vue.js. Browse a list of sample films and add movies to the page using the form.
+This project is the Bradar Cinema website, inspired by Apollo Kino.
 
+This document describes what were used in this project, feature list, guides how to run a project below and Project structure.
+
+Built with HTML, CSS, and Vue.js.
 ## Features
 
 ### Done
