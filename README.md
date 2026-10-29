@@ -1,16 +1,25 @@
 # Cinema
 
-A simple cinema-themed movie catalog built with HTML, CSS, and Vue 2. Browse a list of sample films and add movies to the page using the form.
+A simple cinema-themed movie catalog built with HTML, CSS, and Vue.js. Browse a list of sample films and add movies to the page using the form.
 
 ## Features
+
+### Done
 
 - Displays movie titles, release years, genres, directors, posters, and descriptions.
 - Lets you add a movie to the current page by entering its details.
 - Includes a button to scroll back to the top.
 
+### Undone or planned
+- Developer mode
+- Slideshow banners on the home page
+- Screening schedules
+- Screening selection and seat picker
+- search bar
+- Checkout and ticket payments
+- Sending tickets by email or as QR codes
+- Movie lists by genre
 ## Getting started
-
-No build step or package installation is required.
 
 1. Clone or download this repository.
 2. Open `frontend/index.html` in a web browser.
