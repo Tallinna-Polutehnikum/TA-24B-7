@@ -22,6 +22,7 @@ Built with HTML, CSS, and Vue.js.
 - Checkout and ticket payments
 - Sending tickets by email or as QR codes
 - Movie lists by genre
+- add translator to estonian and russian
 ## Getting started
 
 1. Clone or download this repository.
@@ -42,14 +43,3 @@ The page loads Vue 2 from a CDN, so an internet connection is needed. Movies add
     ├── style.css
     └── src/
 ```
-
-The frontend currently uses sample movie data defined in `frontend/script.js`. The SQL files contain MySQL database table definitions and sample film records, but they are not currently connected to the frontend.
-
-## Database scripts
-
-The scripts in `backend/` are intended for MySQL:
-
-- `film_name.sql` creates a `film_database` database and a `films` table with sample records.
-- `schedulesql.sql` defines tables for films, cinema halls, showtimes, tickets, employees, and working hours.
-
-Run these scripts in a MySQL environment if you want to explore the database setup. The current web page does not read from or write to this database.
