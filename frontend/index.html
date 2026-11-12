@@ -39,7 +39,7 @@
   <input v-model="newMovie.description" />
   <p>Image URL:</p>
   <input v-model="newMovie.image" />
-  <button v-on:click='movies.push(newMovie)'>Add Movie</button>
+  <button type="button" @click="addMovie">Add Movie</button>
 </div>
 </body>
 </html>

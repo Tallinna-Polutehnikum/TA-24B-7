@@ -59,5 +59,25 @@ new Vue({
         description: 'A hacker discovers that reality is not what it seems.'
       }
     ]
+  },
+  methods: {
+  addMovie() {
+    if (!this.newMovie.title.trim()) return;
+
+    this.movies.push({
+      ...this.newMovie,
+      title: this.newMovie.title.trim(),
+      year: Number(this.newMovie.year)
+    });
+
+    this.newMovie = {
+      title: '',
+      year: '',
+      genre: '',
+      director: '',
+      description: '',
+      image: ''
+    };
   }
+}
 });
