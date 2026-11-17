@@ -8,7 +8,8 @@ CREATE TABLE films (
     year INT,
     genre VARCHAR(100),
     director VARCHAR(255),
-    description TEXT
+    description TEXT,
+    image VARCHAR(2048)
 );
 
 INSERT INTO films (title, year, genre, director, description)

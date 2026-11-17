@@ -61,23 +61,24 @@ new Vue({
     ]
   },
   methods: {
-  addMovie() {
-    if (!this.newMovie.title.trim()) return;
-
-    this.movies.push({
-      ...this.newMovie,
-      title: this.newMovie.title.trim(),
-      year: Number(this.newMovie.year)
+  async addMovie() {
+  try {
+    const response = await fetch('http://localhost:3000/api/films', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(this.newMovie)
     });
 
-    this.newMovie = {
-      title: '',
-      year: '',
-      genre: '',
-      director: '',
-      description: '',
-      image: ''
-    };
+    const savedMovie = await response.json();
+    if (!response.ok) {
+      throw new Error(savedMovie.error || `Server error (${response.status}).`);
+    }
+
+    this.movies.push(savedMovie);
+  } catch (error) {
+    console.error(error);
+    alert(`Could not save the movie: ${error.message}`);
   }
+}
 }
 });
