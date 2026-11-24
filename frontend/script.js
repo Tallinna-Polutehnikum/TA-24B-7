@@ -58,9 +58,12 @@ new Vue({
         image: 'https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_.jpg',
         description: 'A hacker discovers that reality is not what it seems.'
       }
-    ]
+    ],
+    buyTicket(movie) {
+    localStorage.setItem("selectedMovie", JSON.stringify(movie));
+    window.location.href = "ticket.html";}
   },
-  methods: {
+  methods:{
   async addMovie() {
   try {
     const response = await fetch('http://localhost:3000/api/films', {

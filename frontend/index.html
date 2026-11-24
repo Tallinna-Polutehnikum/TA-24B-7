@@ -20,7 +20,7 @@
     <p><strong>Director:</strong> {{ movie.director }}</p>
     <img :src="movie.image" alt="Movie Poster" style="width:200px;">
     <p>{{ movie.description }}</p>
-    <button class="ticket-button" @click="MovieTicket">
+    <button class="ticket-button" @click="buyTicket(movie)">
     Buy ticket
     </button>
     <hr>
