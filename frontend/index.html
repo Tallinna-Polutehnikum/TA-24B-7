@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cinema</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js" defer></script>
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>    
+    <header>
+      <img class="logo" src="https://content.codecademy.com/courses/vue-instances/ticket_logo.svg" alt="logo">
+      <h1>Cinema</h1>
+    </header>
+    <form method="POST">
+    </form>
+    <div id="app">
+  <div v-for="movie in movies">
+    <h2>{{ movie.title }} ({{ movie.year }})</h2>
+    <p><strong>Genre:</strong> {{ movie.genre }}</p>
+    <p><strong>Director:</strong> {{ movie.director }}</p>
+    <img :src="movie.image" alt="Movie Poster" style="width:200px;">
+    <p>{{ movie.description }}</p>
+    <button class="ticket-button" @click="buyTicket(movie)">
+    Buy ticket
+    </button>
+    <hr>
+  </div>
+  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top">
+  ↑
+</button>
+<div class="add-movie">
+  <h2>Add New Movie</h2>
+  <p>Title:</p>
+  <input v-model="newMovie.title" />
+  <p>Year:</p>
+  <input v-model="newMovie.year" />
+  <p>Genre:</p>
+  <input v-model="newMovie.genre" />
+  <p>Director:</p>
+  <input v-model="newMovie.director" />
+  <p>Description:</p>
+  <input v-model="newMovie.description" />
+  <p>Image URL:</p>
+  <input v-model="newMovie.image" />
+  <button type="button" @click="addMovie">Add Movie</button>
+</div>
+</body>
+</html>
+ 

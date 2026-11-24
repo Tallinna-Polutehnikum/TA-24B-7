@@ -1,0 +1,128 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111115;
+    color: white;
+}
+
+header {
+    background: #08080a;
+    padding: 20px 6%;
+    border-bottom: 1px solid #333;
+}
+h2 {
+    font-size: 28px;
+    border-left: 5px solid #ed1c24;
+    padding-left: 15px;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #ed1c24;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover {
+    background: #ed1c24;
+    transform: translateY(-3px);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+p {
+    color: #dadada;
+    font-size: 18px;
+}
+
+input {
+    background: #242428;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 15px;
+}
+.add-movie h2 {
+    font-size: 28px;
+    border-left: 5px solid #4ded1c;
+    padding-left: 15px;
+}
+.add-movie input {
+    background: #242428;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 15px;
+    margin-bottom: 10px;
+    width: 30%;
+}
+.add-movie button {
+    background: #15a36d;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 14px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.ticket-button {
+    float: right;
+    margin-top: -40px;
+    margin-right: 10px;
+    padding: 10px 25px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+ 
+.ticket-button:hover {
+    background-color: #555;
+}
+
+.ticket {
+    background: #222;
+    color: white;
+    width: 350px;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.ticket input,
+.ticket select {
+    padding: 10px;
+    width: 90%;
+    margin: 5px;
+}
+
+.ticket button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.ticket button:hover {
+    background: #c1121f;
+}
