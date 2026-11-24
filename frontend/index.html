@@ -20,6 +20,9 @@
     <p><strong>Director:</strong> {{ movie.director }}</p>
     <img :src="movie.image" alt="Movie Poster" style="width:200px;">
     <p>{{ movie.description }}</p>
+    <button class="ticket-button" @click="MovieTicket">
+    Buy ticket
+    </button>
     <hr>
   </div>
   <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top">
@@ -43,3 +46,4 @@
 </div>
 </body>
 </html>
+ 
