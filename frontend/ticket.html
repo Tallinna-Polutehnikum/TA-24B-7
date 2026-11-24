@@ -26,56 +26,80 @@
         <option>18:00</option>
         <option>21:00</option>
     </select>
+    
+<h3>Choose Your Seats</h3>
 
-    <h3>Number of Tickets:</h3>
-    <input type="number" id="quantity" min="1" value="1">
+<div class="cinema">
+    <div class="screen">SCREEN</div>
+    <div class="seats" id="seats"></div>
 
-    <h3>Seat:</h3>
-    <select id="seat">
-        <option>Row 1 - Seat 1</option>
-        <option>Row 1 - Seat 2</option>
-        <option>Row 1 - Seat 3</option>
-        <option>Row 2 - Seat 1</option>
-        <option>Row 2 - Seat 2</option>
-    </select>
-
-    <h3>Total Price: €<span id="price">8</span></h3>
-
-    <button onclick="buy()">Buy Ticket</button>
-
-    <p id="message"></p>
-    <a href="index.html">Back to movies</a>
+    <div class="seat-info">
+        <span>🟩 Available</span>
+        <span>🟦 Selected</span>
+        <span>⬛ Occupied</span>
+    </div>
 </div>
 
+<p>Selected seats: <span id="selected-seats">None</span></p>
+
+<h3>Total Price: €<span id="price">8</span></h3>
+
+<button onclick="buy()">Buy Ticket</button>
+
+<p id="message"></p>
+<a href="index.html">Back to movies</a>
+</div>
+
+
 <script>
-    const movie = JSON.parse(localStorage.getItem("selectedMovie"));
 
-    if (movie) {
-        document.getElementById("movie-info").innerHTML =
-            `<h3>${movie.title} (${movie.year})</h3>
-             <p>${movie.genre}</p>`;
-    }
+document.addEventListener("DOMContentLoaded", function() {
 
-    const quantity = document.getElementById("quantity");
+    const seatsContainer = document.getElementById("seats");
+    const selectedSeatsText = document.getElementById("selected-seats");
+    const priceText = document.getElementById("price");
 
-    quantity.addEventListener("input", function() {
-        document.getElementById("price").textContent =
-            Math.max(1, Number(quantity.value)) * 8;
-    });
+    const occupiedSeats = ["1-3", "2-5", "3-2", "4-6", "5-4"];
+    let selectedSeats = [];
 
-    function buy() {
-        const date = document.getElementById("date").value;
-        const time = document.getElementById("time").value;
-        const seat = document.getElementById("seat").value;
+    for (let row = 1; row <= 5; row++) {
+        for (let seat = 1; seat <= 8; seat++) {
 
-        if (!date) {
-            alert("Please select a date!");
-            return;
+            const seatId = `${row}-${seat}`;
+            const button = document.createElement("button");
+
+            button.textContent = seat;
+            button.classList.add("seat");
+            button.type = "button";
+
+            if (occupiedSeats.includes(seatId)) {
+                button.classList.add("occupied");
+                button.disabled = true;
+            }
+
+            button.addEventListener("click", function() {
+
+                if (selectedSeats.includes(seatId)) {
+                    selectedSeats = selectedSeats.filter(s => s !== seatId);
+                    button.classList.remove("selected");
+                } else {
+                    selectedSeats.push(seatId);
+                    button.classList.add("selected");
+                }
+
+                selectedSeatsText.textContent = selectedSeats.length
+                    ? selectedSeats.map(s => "Row " + s.replace("-", ", Seat ")).join(", ")
+                    : "None";
+
+                priceText.textContent = selectedSeats.length * 8;
+            });
+
+            seatsContainer.appendChild(button);
         }
-
-        document.getElementById("message").textContent =
-            "Your ticket order has been created!";
     }
+
+});
+
 </script>
 
 </body>

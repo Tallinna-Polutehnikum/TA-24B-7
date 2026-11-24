@@ -62,6 +62,7 @@ new Vue({
     buyTicket(movie) {
     localStorage.setItem("selectedMovie", JSON.stringify(movie));
     window.location.href = "ticket.html";}
+
   },
   methods:{
   async addMovie() {
