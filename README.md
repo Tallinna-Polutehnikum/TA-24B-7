@@ -25,12 +25,14 @@ Built with HTML, CSS, and Vue.js. The backend uses JavaScript (Node.js) and Pris
 - add translator to estonian and russian
 ## Getting started
 
+In Windows PowerShell, use `npm.cmd` instead of `npm` to avoid PowerShell's script execution policy blocking `npm.ps1`.
+
 1. Clone or download this repository.
 2. From the repository root, start the MySQL database with `docker compose up -d`.
-3. In `backend/`, copy `.env.example` to `.env`, then install dependencies with `npm install`. The regular URL uses the application user; the separate root URL is only for Prisma's local migration shadow database, which Compose initializes separately.
-4. Run `npm run db:migrate -- --name init` to create the tables from the Prisma schema.
-5. Run `npm run db:seed` to load demo records, including 120 showtimes and 360 tickets.
-6. Run `npm start` in `backend/`, then open `http://localhost:3000`.
+3. In `backend/`, copy `.env.example` to `.env`, then install dependencies with `npm.cmd install` (or `npm install` on macOS/Linux). The regular URL uses the application user; the separate root URL is only for Prisma's local migration shadow database, which Compose initializes separately.
+4. Run `npm.cmd run db:migrate -- --name init` to create the tables from the Prisma schema.
+5. Run `npm.cmd run db:seed` to load demo records, including 120 showtimes and 360 tickets.
+6. Run `npm.cmd start` in `backend/`, then open `http://localhost:3000`.
 
 The database stores its data in the named `cinema_db_data` Docker volume. The page loads Vue 2 from a CDN, so an internet connection is needed. Movies added through the form are saved through the backend API.
 
