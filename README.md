@@ -4,7 +4,7 @@ This project is the Bradar Cinema website, inspired by Apollo Kino.
 
 This document describes what were used in this project, feature list, guides how to run a project below and Project structure.
 
-Built with HTML, CSS, and Vue.js.
+Built with HTML, CSS, and Vue.js. The backend uses JavaScript (Node.js) and Prisma ORM: Prisma provides a typed schema and repeatable migrations for the cinema database while keeping database access in JavaScript.
 ## Features
 
 ### Done
@@ -26,17 +26,27 @@ Built with HTML, CSS, and Vue.js.
 ## Getting started
 
 1. Clone or download this repository.
-2. Open `frontend/index.html` in a web browser.
+2. From the repository root, start the MySQL database with `docker compose up -d`.
+3. In `backend/`, copy `.env.example` to `.env`, then install dependencies with `npm install`.
+4. Run `npm run db:migrate -- --name init` to create the tables from the Prisma schema.
+5. Run `npm run db:seed` to load demo records, including 120 showtimes and 360 tickets.
+6. Run `npm start` in `backend/`, then open `http://localhost:3000`.
 
-The page loads Vue 2 from a CDN, so an internet connection is needed. Movies added through the form are held in the page's in-memory state and are not saved after reloading.
+The database stores its data in the named `cinema_db_data` Docker volume. The page loads Vue 2 from a CDN, so an internet connection is needed. Movies added through the form are saved through the backend API.
+
+The Prisma schema covers both the film catalogue and cinema scheduling tables from the existing SQL files. `working_hours.employee_id` is now a nullable foreign key to `employees.id`; this missing relationship is also present in the schedule SQL schema.
 
 ## Project structure
 
 ```text
 .
 ├── backend/
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── seed.js
 │   ├── film_name.sql
 │   └── schedulesql.sql
+├── docker-compose.yml
 └── frontend/
     ├── index.html
     ├── script.js
