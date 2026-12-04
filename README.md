@@ -27,7 +27,7 @@ Built with HTML, CSS, and Vue.js. The backend uses JavaScript (Node.js) and Pris
 
 1. Clone or download this repository.
 2. From the repository root, start the MySQL database with `docker compose up -d`.
-3. In `backend/`, copy `.env.example` to `.env`, then install dependencies with `npm install`.
+3. In `backend/`, copy `.env.example` to `.env`, then install dependencies with `npm install`. The regular URL uses the application user; the separate root URL is only for Prisma's local migration shadow database, which Compose initializes separately.
 4. Run `npm run db:migrate -- --name init` to create the tables from the Prisma schema.
 5. Run `npm run db:seed` to load demo records, including 120 showtimes and 360 tickets.
 6. Run `npm start` in `backend/`, then open `http://localhost:3000`.
