@@ -38,12 +38,30 @@ The database stores its data in the named `cinema_db_data` Docker volume. The pa
 
 The Prisma schema covers both the film catalogue and cinema scheduling tables from the existing SQL files. `working_hours.employee_id` is now a nullable foreign key to `employees.id`; this missing relationship is also present in the schedule SQL schema.
 
+## Database indexes
+
+The Prisma schema adds these indexes for the planned database-backed catalogue and scheduling queries; the current movie list is still held in frontend memory. Existing primary-key and foreign-key indexes are retained.
+
+- `films.title` — supports exact and prefix title lookups on the movie catalogue.
+- `films.genre` — supports filtering the movie catalogue by genre.
+- `films.year` — supports filtering or ordering the catalogue by release year.
+- `films_show.filmname` — supports finding a film by name when loading its screening schedule.
+- `day_date.date` — supports looking up the calendar entry for a selected date.
+- `showtimes(show_date, start_time)` — supports fetching a day's screenings in start-time order.
+
+## Caching plan
+
+- Cache the first page of catalogue results and common title/genre/year-filtered results for 60 seconds; clear affected entries whenever a film is created, edited, or deleted.
+- Cache the day's screening schedule for 60 seconds; clear it whenever a screening is created, edited, or deleted.
+- Do not cache seat availability, or keep it for at most 5 seconds; invalidate it immediately after a ticket is booked or cancelled.
+
 ## Project structure
 
 ```text
 .
 ├── backend/
 │   ├── prisma/
+│   │   ├── migrations/
 │   │   ├── schema.prisma
 │   │   └── seed.js
 │   ├── film_name.sql

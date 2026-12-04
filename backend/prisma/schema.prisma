@@ -17,6 +17,9 @@ model Film {
   description String? @db.Text
   image       String? @db.VarChar(2048)
 
+  @@index([title])
+  @@index([genre])
+  @@index([year])
   @@map("films")
 }
 
@@ -25,6 +28,7 @@ model DayDate {
   day  String   @db.VarChar(20)
   date DateTime @db.Date
 
+  @@index([date])
   @@map("day_date")
 }
 
@@ -37,6 +41,7 @@ model FilmShow {
   description String?    @db.Text
   showtimes   Showtime[]
 
+  @@index([filmname])
   @@map("films_show")
 }
 
@@ -86,6 +91,7 @@ model Showtime {
 
   @@index([filmId])
   @@index([hallId])
+  @@index([showDate, startTime])
   @@map("showtimes")
 }
 
