@@ -1,6 +1,12 @@
 const express = require('express');
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const { PrismaClient } = require('@prisma/client');
+
+if (!process.env.DATABASE_URL) {
+  console.error('DATABASE_URL is missing. Copy backend/.env.example to backend/.env and configure it.');
+  process.exit(1);
+}
 
 const app = express();
 const prisma = new PrismaClient();
