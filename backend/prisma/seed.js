@@ -1,5 +1,6 @@
 const { faker } = require('@faker-js/faker');
 const { PrismaClient } = require('@prisma/client');
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 
 const prisma = new PrismaClient();
 const descriptions = [
@@ -9,6 +10,112 @@ const descriptions = [
   'A determined team races against time to save the day.'
 ];
 const movieGenres = ['Drama', 'Comedy', 'Action', 'Adventure', 'Sci-Fi', 'Thriller'];
+const catalogueFilms = [
+  {
+    title: 'The Shawshank Redemption',
+    year: 1994,
+    genre: 'Drama',
+    director: 'Frank Darabont',
+    image: 'https://upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg',
+    description: 'Two imprisoned men form a friendship over many years.'
+  },
+  {
+    title: 'The Godfather',
+    year: 1972,
+    genre: 'Crime',
+    director: 'Francis Ford Coppola',
+    image: 'https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg',
+    description: 'The aging patriarch of an organized crime dynasty transfers control of his empire.'
+  },
+  {
+    title: 'The Dark Knight',
+    year: 2008,
+    genre: 'Action',
+    director: 'Christopher Nolan',
+    image: 'https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg',
+    description: 'Batman faces a criminal mastermind known as the Joker.'
+  },
+  {
+    title: 'Pulp Fiction',
+    year: 1994,
+    genre: 'Crime',
+    director: 'Quentin Tarantino',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOxE5mXjsAWnWYMTrts-w6lDT2QkUx-B4MlwRVa0XU5_Ctr-0t9dEzYlE&s=10',
+    description: 'Several interconnected stories unfold in Los Angeles.'
+  },
+  {
+    title: 'Interstellar',
+    year: 2014,
+    genre: 'Sci-Fi',
+    director: 'Christopher Nolan',
+    image: 'https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg',
+    description: 'Explorers travel through a wormhole in search of a new home for humanity.'
+  },
+  {
+    title: 'The Matrix',
+    year: 1999,
+    genre: 'Sci-Fi',
+    director: 'The Wachowskis',
+    image: 'https://upload.wikimedia.org/wikipedia/en/d/db/The_Matrix.png',
+    description: 'A hacker discovers that reality is not what it seems.'
+  },
+  {
+    title: 'Forrest Gump',
+    year: 1994,
+    genre: 'Drama',
+    director: 'Robert Zemeckis',
+    image: 'https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg',
+    description: 'A man with a kind heart witnesses defining moments in American history.'
+  },
+  {
+    title: 'Jaws',
+    year: 1975,
+    genre: 'Thriller',
+    director: 'Steven Spielberg',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Jaws_movie_poster.jpg/500px-Jaws_movie_poster.jpg',
+    description: 'A police chief, a marine biologist, and a fisherman hunt a great white shark.'
+  },
+  {
+    title: 'Back to the Future',
+    year: 1985,
+    genre: 'Sci-Fi',
+    director: 'Robert Zemeckis',
+    image: 'https://upload.wikimedia.org/wikipedia/en/d/d2/Back_to_the_Future.jpg',
+    description: 'A teenager travels back in time and must ensure his parents meet.'
+  },
+  {
+    title: 'Jurassic Park',
+    year: 1993,
+    genre: 'Adventure',
+    director: 'Steven Spielberg',
+    image: 'https://upload.wikimedia.org/wikipedia/en/e/e7/Jurassic_Park_poster.jpg',
+    description: 'Visitors encounter living dinosaurs at a theme park built on a remote island.'
+  },
+  {
+    title: 'Finding Nemo',
+    year: 2003,
+    genre: 'Animation',
+    director: 'Andrew Stanton',
+    image: 'https://upload.wikimedia.org/wikipedia/en/2/29/Finding_Nemo.jpg',
+    description: 'A clownfish crosses the ocean to find his missing son.'
+  },
+  {
+    title: 'Toy Story',
+    year: 1995,
+    genre: 'Animation',
+    director: 'John Lasseter',
+    image: 'https://upload.wikimedia.org/wikipedia/en/1/13/Toy_Story.jpg',
+    description: 'A cowboy doll and a space ranger learn to get along.'
+  },
+  {
+    title: 'E.T. the Extra-Terrestrial',
+    year: 1982,
+    genre: 'Sci-Fi',
+    director: 'Steven Spielberg',
+    image: 'https://upload.wikimedia.org/wikipedia/en/6/66/E_t_the_extra_terrestrial_ver3.jpg',
+    description: 'A boy helps a stranded visitor from another world return home.'
+  }
+];
 
 function atTime(date, hour, minute) {
   const result = new Date(date);
@@ -16,7 +123,32 @@ function atTime(date, hour, minute) {
   return result;
 }
 
+async function seedCatalogueFilms() {
+  await prisma.film.deleteMany({
+    where: { OR: [{ image: null }, { image: '' }] }
+  });
+
+  for (const film of catalogueFilms) {
+    const existing = await prisma.film.findFirst({
+      where: { title: film.title },
+      select: { id: true }
+    });
+
+    if (existing) {
+      await prisma.film.update({ where: { id: existing.id }, data: film });
+    } else {
+      await prisma.film.create({ data: film });
+    }
+  }
+}
+
 async function main() {
+  if (process.argv.includes('--catalogue-only')) {
+    await seedCatalogueFilms();
+    console.log(`Seeded ${catalogueFilms.length} catalogue films.`);
+    return;
+  }
+
   await prisma.ticket.deleteMany();
   await prisma.showtime.deleteMany();
   await prisma.workingHour.deleteMany();
@@ -26,16 +158,7 @@ async function main() {
   await prisma.dayDate.deleteMany();
   await prisma.film.deleteMany();
 
-  await prisma.film.createMany({
-    data: Array.from({ length: 10 }, () => ({
-      title: faker.book.title(),
-      year: faker.number.int({ min: 1980, max: 2026 }),
-      genre: faker.helpers.arrayElement(movieGenres),
-      director: faker.person.fullName(),
-      description: faker.helpers.arrayElement(descriptions),
-      image: null
-    }))
-  });
+  await seedCatalogueFilms();
 
   await prisma.filmShow.createMany({
     data: Array.from({ length: 10 }, () => ({

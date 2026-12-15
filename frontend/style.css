@@ -97,6 +97,20 @@ input {
     background-color: #555;
 }
 
+.poster-placeholder {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    min-height: 300px;
+    padding: 20px;
+    border: 1px solid #444;
+    background: linear-gradient(135deg, #242428, #08080a);
+    color: #dadada;
+    text-align: center;
+}
+
 .ticket {
     background: #222;
     color: white;
