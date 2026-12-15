@@ -34,7 +34,7 @@ In Windows PowerShell, use `npm.cmd` instead of `npm` to avoid PowerShell's scri
 5. Run `npm.cmd run db:seed` to load demo records, including 120 showtimes and 360 tickets.
 6. Run `npm.cmd start` in `backend/`, then open `http://localhost:3000`.
 
-The database stores its data in the named `cinema_db_data` Docker volume. The page loads Vue 2 from a CDN, so an internet connection is needed. Movies added through the form are saved through the backend API.
+The database stores its data in the named `cinema_db_data` Docker volume. The movie catalogue loads Vue 3 from a CDN, so an internet connection is needed. Movies added through the form are saved through the backend API.
 
 The Prisma schema covers both the film catalogue and cinema scheduling tables from the existing SQL files. `working_hours.employee_id` is now a nullable foreign key to `employees.id`; this missing relationship is also present in the schedule SQL schema.
 
