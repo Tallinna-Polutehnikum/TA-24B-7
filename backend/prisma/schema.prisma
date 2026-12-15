@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "mysql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+model Film {
+  id          Int     @id @default(autoincrement())
+  title       String  @db.VarChar(255)
+  year        Int?
+  genre       String? @db.VarChar(100)
+  director    String? @db.VarChar(255)
+  description String? @db.Text
+  image       String? @db.VarChar(2048)
+
+  @@index([title])
+  @@index([genre])
+  @@index([year])
+  @@map("films")
+}
+
+model DayDate {
+  id   Int      @id @default(autoincrement())
+  day  String   @db.VarChar(20)
+  date DateTime @db.Date
+
+  @@index([date])
+  @@map("day_date")
+}
+
+model FilmShow {
+  id          Int        @id @default(autoincrement())
+  filmname    String     @db.VarChar(100)
+  genre       String?    @db.VarChar(100)
+  duration    Int?
+  ageRating   String?    @map("age_rating") @db.VarChar(10)
+  description String?    @db.Text
+  showtimes   Showtime[]
+
+  @@unique([filmname])
+  @@index([filmname])
+  @@map("films_show")
+}
+
+model CinemaHall {
+  id        Int        @id @default(autoincrement())
+  hallName  String     @map("hall_name") @db.VarChar(50)
+  seats     Int
+  showtimes Showtime[]
+
+  @@unique([hallName])
+  @@map("cinema_halls")
+}
+
+model WorkingHour {
+  id         Int       @id @default(autoincrement())
+  employeeId Int?      @map("employee_id")
+  workDate   DateTime  @map("work_date") @db.Date
+  startTime  DateTime  @map("start_time") @db.Time(0)
+  endTime    DateTime  @map("end_time") @db.Time(0)
+  employee   Employee? @relation(fields: [employeeId], references: [id])
+
+  @@index([employeeId])
+  @@map("working_hours")
+}
+
+model Employee {
+  id           Int           @id @default(autoincrement())
+  name         String        @db.VarChar(100)
+  email        String?       @db.VarChar(150)
+  salary       Decimal?      @db.Decimal(10, 2)
+  hireDate     DateTime?     @map("hire_date") @db.Date
+  workingHours WorkingHour[]
+
+  @@map("employees")
+}
+
+model Showtime {
+  id        Int        @id @default(autoincrement())
+  filmId    Int        @map("film_id")
+  hallId    Int        @map("hall_id")
+  showDate  DateTime   @map("show_date") @db.Date
+  startTime DateTime   @map("start_time") @db.Time(0)
+  endTime   DateTime   @map("end_time") @db.Time(0)
+  price     Decimal    @db.Decimal(6, 2)
+  film      FilmShow   @relation(fields: [filmId], references: [id])
+  hall      CinemaHall @relation(fields: [hallId], references: [id])
+  tickets   Ticket[]
+
+  @@index([filmId])
+  @@index([hallId])
+  @@index([showDate, startTime])
+  @@unique([filmId, hallId, showDate, startTime])
+  @@map("showtimes")
+}
+
+model Ticket {
+  id           Int      @id @default(autoincrement())
+  showtimeId   Int      @map("showtime_id")
+  seatNumber   Int      @map("seat_number")
+  customerName String?  @map("customer_name") @db.VarChar(100)
+  customerEmail String? @map("customer_email") @db.VarChar(150)
+  price        Decimal  @db.Decimal(6, 2)
+  showtime     Showtime @relation(fields: [showtimeId], references: [id])
+
+  @@unique([showtimeId, seatNumber])
+  @@index([showtimeId])
+  @@map("tickets")
+}

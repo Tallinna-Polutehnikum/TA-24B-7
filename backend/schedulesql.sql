@@ -19,20 +19,22 @@ CREATE TABLE cinema_halls (
     seats INT NOT NULL
 );
 
-CREATE TABLE working_hours (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    employee_id INT,
-    work_date DATE NOT NULL,
-    start_time TIME NOT NULL,
-    end_time TIME NOT NULL
-);
-
 CREATE TABLE employees (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150),
     salary DECIMAL(10, 2),
     hire_date DATE
+);
+
+CREATE TABLE working_hours (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    employee_id INT,
+    work_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+
+    FOREIGN KEY (employee_id) REFERENCES employees(id)
 );
 
 CREATE TABLE showtimes (

@@ -100,7 +100,8 @@ input {
 .ticket {
     background: #222;
     color: white;
-    width: 350px;
+    box-sizing: border-box;
+    width: min(400px, calc(100% - 32px));
     margin: 50px auto;
     padding: 25px;
     border-radius: 10px;
@@ -109,9 +110,15 @@ input {
 
 .ticket input,
 .ticket select {
+    box-sizing: border-box;
     padding: 10px;
     width: 90%;
     margin: 5px;
+}
+
+.show-selection label {
+    display: block;
+    margin-top: 12px;
 }
 
 .ticket button {
@@ -123,6 +130,120 @@ input {
     border-radius: 5px;
 }
 
-.ticket button:hover {
+.ticket button:not(.seat):hover {
     background: #c1121f;
+}
+
+.ticket button:disabled {
+    opacity: 1;
+}
+
+.ticket #buy-ticket:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+
+.cinema {
+    box-sizing: border-box;
+    background: #181818;
+    padding: 25px 10px;
+    border-radius: 12px;
+    width: 100%;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.screen {
+    background: #ddd;
+    color: #222;
+    padding: 10px;
+    margin: 10px 20px 35px;
+    border-radius: 50% 50% 5px 5px;
+    box-shadow: 0 5px 15px #aaa;
+    letter-spacing: 4px;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(8, 32px);
+    gap: 10px;
+    justify-content: center;
+}
+
+.seat {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ticket button.seat {
+    padding: 0;
+}
+
+.seat.selected {
+    background: #2878cf;
+}
+
+.seat.occupied {
+    background: #777;
+    cursor: not-allowed;
+}
+
+.seat-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.seat-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.legend-seat {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+.legend-seat.available {
+    background: #e63946;
+}
+
+.legend-seat.selected {
+    background: #2878cf;
+}
+
+.legend-seat.occupied {
+    background: #777;
+}
+
+@media (max-width: 420px) {
+    .cinema {
+        padding: 20px 8px;
+    }
+
+    .seats {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .seat {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
 }

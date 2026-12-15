@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-cinema_dev}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-film_database}
+      MYSQL_USER: ${MYSQL_USER:-cinema}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-cinema_dev}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - cinema_db_data:/var/lib/mysql
+      - ./backend/docker-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-cinema_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  cinema_db_data:

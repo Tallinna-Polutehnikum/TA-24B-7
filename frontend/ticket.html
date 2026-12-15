@@ -1,82 +1,50 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Buy Cinema Ticket</title>
     <link rel="stylesheet" href="./style.css">
+    <script src="./ticket.js" defer></script>
 </head>
 <body>
-
 <header>
     <h1>Cinema - Buy Ticket</h1>
 </header>
 
-<div class="ticket">
+<main class="ticket">
     <h2>Movie Ticket</h2>
+    <p id="movie-info"></p>
 
-    <div id="movie-info"></div>
+    <div class="show-selection">
+        <label for="date">Select date:</label>
+        <input type="date" id="date">
 
-    <h3>Select Date:</h3>
-    <input type="date" id="date">
+        <label for="time">Select time:</label>
+        <select id="time">
+            <option value="12:00">12:00</option>
+            <option value="15:00">15:00</option>
+            <option value="18:00" selected>18:00</option>
+            <option value="21:00">21:00</option>
+        </select>
+    </div>
 
-    <h3>Select Time:</h3>
-    <select id="time">
-        <option>12:00</option>
-        <option>15:00</option>
-        <option>18:00</option>
-        <option>21:00</option>
-    </select>
+    <h3>Choose your seats</h3>
+    <div class="cinema">
+        <div class="screen">SCREEN</div>
+        <div class="seats" id="seats" aria-label="Choose from 40 seats"></div>
+        <div class="seat-info" aria-label="Seat availability legend">
+            <span><i class="legend-seat available"></i>Available</span>
+            <span><i class="legend-seat selected"></i>Selected</span>
+            <span><i class="legend-seat occupied"></i>Occupied</span>
+        </div>
+    </div>
 
-    <h3>Number of Tickets:</h3>
-    <input type="number" id="quantity" min="1" value="1">
-
-    <h3>Seat:</h3>
-    <select id="seat">
-        <option>Row 1 - Seat 1</option>
-        <option>Row 1 - Seat 2</option>
-        <option>Row 1 - Seat 3</option>
-        <option>Row 2 - Seat 1</option>
-        <option>Row 2 - Seat 2</option>
-    </select>
-
-    <h3>Total Price: €<span id="price">8</span></h3>
-
-    <button onclick="buy()">Buy Ticket</button>
-
-    <p id="message"></p>
+    <p>Selected seats: <span id="selected-seats">None</span></p>
+    <h3>Total price: €<span id="price">0</span></h3>
+    <button id="buy-ticket" type="button">Buy ticket</button>
+    <p id="message" role="status" aria-live="polite"></p>
     <a href="index.html">Back to movies</a>
-</div>
-
-<script>
-    const movie = JSON.parse(localStorage.getItem("selectedMovie"));
-
-    if (movie) {
-        document.getElementById("movie-info").innerHTML =
-            `<h3>${movie.title} (${movie.year})</h3>
-             <p>${movie.genre}</p>`;
-    }
-
-    const quantity = document.getElementById("quantity");
-
-    quantity.addEventListener("input", function() {
-        document.getElementById("price").textContent =
-            Math.max(1, Number(quantity.value)) * 8;
-    });
-
-    function buy() {
-        const date = document.getElementById("date").value;
-        const time = document.getElementById("time").value;
-        const seat = document.getElementById("seat").value;
-
-        if (!date) {
-            alert("Please select a date!");
-            return;
-        }
-
-        document.getElementById("message").textContent =
-            "Your ticket order has been created!";
-    }
-</script>
-
+</main>
 </body>
 </html>
