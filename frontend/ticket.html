@@ -53,6 +53,30 @@
 
     <p>Selected seats: <span id="selected-seats">None</span></p>
     <h3>Total price: €<span id="price">0</span></h3>
+
+    <section class="payment-details" aria-labelledby="payment-details-heading">
+        <h3 id="payment-details-heading">Payment details</h3>
+        <p class="payment-note">Demo checkout - card details are not saved or processed.</p>
+        <div class="payment-grid">
+            <div class="payment-field payment-field-wide">
+                <label for="card-name">Name on card</label>
+                <input id="card-name" type="text" autocomplete="cc-name" placeholder="Full name">
+            </div>
+            <div class="payment-field payment-field-wide">
+                <label for="card-number">Card number</label>
+                <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="1234 5678 9012 3456">
+            </div>
+            <div class="payment-field">
+                <label for="card-expiry">Expiry date</label>
+                <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY">
+            </div>
+            <div class="payment-field">
+                <label for="card-cvc">CVC</label>
+                <input id="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123">
+            </div>
+        </div>
+    </section>
+
     <button id="buy-ticket" type="button">Buy ticket</button>
     <p id="message" role="status" aria-live="polite"></p>
     <a class="back-to-movies" href="index.html">Back to movies</a>

@@ -445,6 +445,61 @@ header h1 {
     box-shadow: 0 0 0 2px rgba(214, 182, 111, 0.12);
 }
 
+.payment-details {
+    margin: 24px 0;
+    padding: 22px;
+    background: #141310;
+    border: 1px solid #806535;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.payment-details h3 {
+    margin: 0;
+    color: #e1c47e;
+}
+
+.payment-note {
+    margin: 8px 0 16px;
+    color: #aaa08d;
+    font-size: 13px;
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.payment-field-wide {
+    grid-column: 1 / -1;
+}
+
+.payment-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d0c6b1;
+    font-size: 14px;
+}
+
+.payment-field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 11px 14px;
+    background: #0c0c0b;
+    color: #f5f0e5;
+    border: 1px solid #59482b;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.payment-field input:focus {
+    outline: none;
+    border-color: #d6b66f;
+    box-shadow: 0 0 0 2px rgba(214, 182, 111, 0.12);
+}
+
 .date-options {
     display: grid;
     grid-template-columns: repeat(7, minmax(62px, 1fr));
@@ -664,6 +719,14 @@ header h1 {
 
     .show-selection-grid {
         grid-template-columns: 1fr;
+    }
+
+    .payment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-field-wide {
+        grid-column: 1;
     }
 
     .date-options {

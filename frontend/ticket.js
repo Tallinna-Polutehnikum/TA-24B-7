@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const seats = get('seats');
   const message = get('message');
   const buyButton = get('buy-ticket');
+  const cardName = get('card-name');
+  const cardNumber = get('card-number');
+  const cardExpiry = get('card-expiry');
+  const cardCvc = get('card-cvc');
   let movie;
 
   try {
@@ -133,6 +137,40 @@ document.addEventListener('DOMContentLoaded', () => {
       message.textContent = 'Select at least one available seat.';
       return;
     }
+    if (!cardName.value.trim()) {
+      message.textContent = 'Enter the name on the card.';
+      cardName.focus();
+      return;
+    }
+
+    const digits = cardNumber.value.replace(/\D/g, '');
+    if (digits.length < 16 || digits.length > 19) {
+      message.textContent = 'Enter a valid card number.';
+      cardNumber.focus();
+      return;
+    }
+
+    const expiryMatch = cardExpiry.value.match(/^(\d{2})\/(\d{2})$/);
+    if (!expiryMatch) {
+      message.textContent = 'Enter the expiry date as MM/YY.';
+      cardExpiry.focus();
+      return;
+    }
+    const month = Number(expiryMatch[1]);
+    const year = 2000 + Number(expiryMatch[2]);
+    const now = new Date();
+    if (month < 1 || month > 12 || year < now.getFullYear() ||
+      (year === now.getFullYear() && month < now.getMonth() + 1)) {
+      message.textContent = 'Enter a valid, unexpired card.';
+      cardExpiry.focus();
+      return;
+    }
+
+    if (!/^\d{3,4}$/.test(cardCvc.value)) {
+      message.textContent = 'Enter a valid CVC.';
+      cardCvc.focus();
+      return;
+    }
 
     buyButton.disabled = true;
     message.textContent = 'Saving your tickets...';
@@ -149,6 +187,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       selected.clear();
       await loadSeats();
+      cardName.value = '';
+      cardNumber.value = '';
+      cardExpiry.value = '';
+      cardCvc.value = '';
       message.textContent = `Tickets saved for ${result.tickets.length} seat(s). Total: €${result.totalPrice}.`;
     } catch (error) {
       message.textContent = error.message;
@@ -184,6 +226,17 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSeats();
   });
   time.addEventListener('change', loadSeats);
+  cardNumber.addEventListener('input', () => {
+    const digits = cardNumber.value.replace(/\D/g, '').slice(0, 19);
+    cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+  });
+  cardExpiry.addEventListener('input', () => {
+    const digits = cardExpiry.value.replace(/\D/g, '').slice(0, 4);
+    cardExpiry.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+  });
+  cardCvc.addEventListener('input', () => {
+    cardCvc.value = cardCvc.value.replace(/\D/g, '').slice(0, 4);
+  });
   buyButton.addEventListener('click', buyTickets);
   loadSeats();
 });
