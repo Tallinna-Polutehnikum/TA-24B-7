@@ -22,6 +22,9 @@ header {
     background: #080808;
     padding: 22px 7%;
     border-bottom: 1px solid #a88746;
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
 .header-content {
@@ -38,9 +41,10 @@ header {
 
 .logo {
     width: 55px;
-    background: #c5a45e;
-    padding: 8px;
-    border-radius: 8px;
+    height: 55px;
+    display: block;
+    border: 1px solid #806535;
+    border-radius: 10px;
 }
 
 header h1 {

@@ -1,6 +1,6 @@
-# Cinema
+# Golden Cinema
 
-This project is the Cinema website, inspired by Apollo Kino.
+This project is the Golden Cinema website, inspired by Apollo Kino.
 
 This document describes what were used in this project, feature list, guides how to run a project below and Project structure.
 
