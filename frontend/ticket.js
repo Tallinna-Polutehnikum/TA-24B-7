@@ -22,7 +22,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
   movieInfo.textContent = movie.title;
   const today = new Date();
-  date.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const todayValue = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  date.value = todayValue;
+
+  const dateOptions = get('date-options');
+  const monthSelect = get('month');
+
+  monthSelect.innerHTML = Array.from({ length: 12 }, (_, index) => {
+    const monthDate = new Date(today.getFullYear(), today.getMonth() + index, 1);
+    const value = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`;
+    const label = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    return `<option value="${value}">${label}</option>`;
+  }).join('');
+
+  function renderDates(monthValue) {
+    const [year, month] = monthValue.split('-').map(Number);
+    const daysInMonth = new Date(year, month, 0).getDate();
+    let firstAvailableDay = 1;
+    if (year === today.getFullYear() && month === today.getMonth() + 1) {
+      firstAvailableDay = today.getDate();
+    }
+
+    dateOptions.innerHTML = Array.from({ length: daysInMonth }, (_, index) => index + 1)
+      .filter(day => day >= firstAvailableDay)
+      .map((day, index) => {
+        const optionDate = new Date(year, month - 1, day);
+        const value = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const weekday = optionDate.toLocaleDateString('en-US', { weekday: 'short' });
+        return `<button type="button" class="date-option${index === 0 ? ' selected' : ''}" data-date="${value}" aria-pressed="${index === 0}">
+          <strong>${day}</strong>
+          <span>${weekday}</span>
+        </button>`;
+      }).join('');
+
+    const selectedDay = dateOptions.querySelector('.date-option');
+    if (selectedDay) {
+      date.value = selectedDay.dataset.date;
+    }
+  }
+
+  renderDates(monthSelect.value);
 
   seats.innerHTML = Array.from({ length: 40 }, (_, index) => {
     const row = Math.floor(index / 8) + 1;
@@ -129,7 +168,21 @@ document.addEventListener('DOMContentLoaded', () => {
     selected.has(number) ? selected.delete(number) : selected.add(number);
     render();
   });
-  date.addEventListener('change', loadSeats);
+  get('date-options').addEventListener('click', event => {
+    const button = event.target.closest('.date-option');
+    if (!button) return;
+    date.value = button.dataset.date;
+    for (const option of get('date-options').children) {
+      const selectedDate = option === button;
+      option.classList.toggle('selected', selectedDate);
+      option.setAttribute('aria-pressed', String(selectedDate));
+    }
+    loadSeats();
+  });
+  monthSelect.addEventListener('change', () => {
+    renderDates(monthSelect.value);
+    loadSeats();
+  });
   time.addEventListener('change', loadSeats);
   buyButton.addEventListener('click', buyTickets);
   loadSeats();

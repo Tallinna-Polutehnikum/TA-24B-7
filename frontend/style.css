@@ -370,7 +370,7 @@ header h1 {
 .ticket {
     background: #191816;
     color: white;
-    width: min(430px, calc(100% - 32px));
+    width: min(680px, calc(100% - 32px));
     margin: 50px auto;
     padding: 30px;
     border: 1px solid #806535;
@@ -380,13 +380,116 @@ header h1 {
 
 .ticket input,
 .ticket select {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.show-selection {
+    width: 100%;
+    margin: 24px 0;
+    padding: 22px;
     box-sizing: border-box;
-    width: 90%;
-    padding: 12px;
-    margin: 6px;
+    background: #141310;
+    border: 1px solid #806535;
+    border-radius: 10px;
+}
+
+.show-selection h3 {
+    margin: 0 0 16px;
+    color: #e1c47e;
+    text-align: left;
+}
+
+.show-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.show-field {
+    text-align: left;
+}
+
+.show-field:first-child {
+    grid-column: 1 / -1;
+}
+
+.date-field .date-label {
+    margin-top: 14px;
+}
+
+.show-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d0c6b1;
+    font-size: 14px;
+}
+
+.show-field input,
+.show-field select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 11px 14px;
     background: #0c0c0b;
-    color: white;
+    color: #f5f0e5;
     border: 1px solid #59482b;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.show-field input:focus,
+.show-field select:focus {
+    outline: none;
+    border-color: #d6b66f;
+    box-shadow: 0 0 0 2px rgba(214, 182, 111, 0.12);
+}
+
+.date-options {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(62px, 1fr));
+    gap: 8px;
+}
+
+.date-option {
+    min-height: 58px;
+    padding: 8px 4px;
+    background: #0c0c0b;
+    color: #d0c6b1;
+    border: 1px solid #59482b;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.date-option strong,
+.date-option span {
+    display: block;
+}
+
+.date-option strong {
+    color: #e1c47e;
+    font-size: 17px;
+}
+
+.date-option span {
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+.date-option:hover {
+    border-color: #d6b66f;
+}
+
+.date-option.selected {
+    background: #b89550;
+    border-color: #e1c47e;
+    color: #100e09;
+}
+
+.date-option.selected strong {
+    color: #100e09;
 }
 
 .ticket button:not(.seat) {
@@ -553,5 +656,17 @@ header h1 {
         width: 100%;
         height: auto;
         aspect-ratio: 1;
+    }
+
+    .show-selection {
+        padding: 16px;
+    }
+
+    .show-selection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .date-options {
+        grid-template-columns: repeat(4, minmax(58px, 1fr));
     }
 }

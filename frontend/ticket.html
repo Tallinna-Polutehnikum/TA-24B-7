@@ -18,18 +18,27 @@
     <h2>Movie Ticket</h2>
     <p id="movie-info"></p>
 
-    <div class="show-selection">
-        <label for="date">Select date:</label>
-        <input type="date" id="date">
-
-        <label for="time">Select time:</label>
-        <select id="time">
-            <option value="12:00">12:00</option>
-            <option value="15:00">15:00</option>
-            <option value="18:00" selected>18:00</option>
-            <option value="21:00">21:00</option>
-        </select>
-    </div>
+    <section class="show-selection" aria-label="Choose show date and time">
+        <h3>Choose your show</h3>
+        <div class="show-selection-grid">
+            <div class="show-field date-field">
+                <label for="month">Month</label>
+                <select id="month"></select>
+                <label for="date" class="date-label">Date</label>
+                <input type="hidden" id="date">
+                <div class="date-options" id="date-options" aria-label="Choose a screening date"></div>
+            </div>
+            <div class="show-field">
+                <label for="time">Time</label>
+                <select id="time">
+                    <option value="12:00">12:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="18:00" selected>18:00</option>
+                    <option value="21:00">21:00</option>
+                </select>
+            </div>
+        </div>
+    </section>
 
     <h3>Choose your seats</h3>
     <div class="cinema">
