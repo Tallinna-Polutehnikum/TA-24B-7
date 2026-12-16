@@ -2,7 +2,7 @@
 <html>
 <head>
     <title>Cinema</title>
-    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js" defer></script>
     <script src="./script.js" defer></script>
     <link rel="stylesheet" href="./style.css">
 </head>
@@ -14,11 +14,13 @@
     <form method="POST">
     </form>
     <div id="app">
+  <p v-if="moviesError" role="alert">{{ moviesError }}</p>
   <div v-for="movie in movies">
     <h2>{{ movie.title }} ({{ movie.year }})</h2>
     <p><strong>Genre:</strong> {{ movie.genre }}</p>
     <p><strong>Director:</strong> {{ movie.director }}</p>
-    <img :src="movie.image" alt="Movie Poster" style="width:200px;">
+    <img v-if="movie.image" :src="movie.image" alt="Movie Poster" style="width:200px;" @error="movie.image = null">
+    <div v-else class="poster-placeholder" role="img" :aria-label="'Poster unavailable for ' + movie.title">No poster available</div>
     <p>{{ movie.description }}</p>
     <button class="ticket-button" @click="buyTicket(movie)">
     Buy ticket

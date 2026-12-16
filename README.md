@@ -1,6 +1,6 @@
 # Cinema
 
-This project is the Bradar Cinema website, inspired by Apollo Kino.
+This project is the Cinema website, inspired by Apollo Kino.
 
 This document describes what were used in this project, feature list, guides how to run a project below and Project structure.
 
@@ -31,16 +31,16 @@ In Windows PowerShell, use `npm.cmd` instead of `npm` to avoid PowerShell's scri
 2. From the repository root, start the MySQL database with `docker compose up -d`. If port 3306 is already in use, set a different host port first (for example, `$env:MYSQL_PORT = "3307"` in PowerShell) and use that same port in both database URLs in `backend/.env`.
 3. In `backend/`, copy `.env.example` to `.env` (in PowerShell, run `Copy-Item .env.example .env`), then install dependencies with `npm.cmd install` (or `npm install` on macOS/Linux). The regular URL uses the application user; the separate root URL is only for Prisma's local migration shadow database, which Compose initializes separately.
 4. Run `npm.cmd run db:migrate -- --name init` to create the tables from the Prisma schema.
-5. Run `npm.cmd run db:seed` to load demo records, including 120 showtimes and 360 tickets.
+5. Run `npm.cmd run db:seed` to reset and load demo records, including the built-in movies, 120 showtimes, and 360 tickets. To refresh the catalogue and remove films without poster URLs while preserving the rest of the database, run `npm.cmd run db:seed:catalogue` instead.
 6. Run `npm.cmd start` in `backend/`, then open `http://localhost:3000`.
 
-The database stores its data in the named `cinema_db_data` Docker volume. The page loads Vue 2 from a CDN, so an internet connection is needed. Movies added through the form are saved through the backend API.
+The database stores its data in the named `cinema_db_data` Docker volume. The movie catalogue and newly added films are loaded from the database through the backend API. Vue 3 is loaded from a CDN, so an internet connection is needed.
 
 The Prisma schema covers both the film catalogue and cinema scheduling tables from the existing SQL files. `working_hours.employee_id` is now a nullable foreign key to `employees.id`; this missing relationship is also present in the schedule SQL schema.
 
 ## Database indexes
 
-The Prisma schema adds these indexes for the planned database-backed catalogue and scheduling queries; the current movie list is still held in frontend memory. Existing primary-key and foreign-key indexes are retained.
+The Prisma schema adds these indexes for database-backed catalogue and scheduling queries. Existing primary-key and foreign-key indexes are retained.
 
 - `films.title` — supports exact and prefix title lookups on the movie catalogue.
 - `films.genre` — supports filtering the movie catalogue by genre.

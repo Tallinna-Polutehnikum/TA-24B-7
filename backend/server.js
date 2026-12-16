@@ -138,11 +138,37 @@ app.post('/api/tickets', async (req, res) => {
   }
 });
 
+app.get('/api/films', async (_req, res) => {
+  try {
+    const films = await prisma.film.findMany({
+      orderBy: [{ title: 'asc' }, { id: 'asc' }]
+    });
+    return res.json(films);
+  } catch (error) {
+    console.error('Failed to load films:', error);
+    return res.status(500).json({ error: 'Could not load the films.' });
+  }
+});
+
 app.post('/api/films', async (req, res) => {
   const { title, year, genre, director, description, image } = req.body;
 
   if (typeof title !== 'string' || !title.trim() || !Number.isInteger(Number(year))) {
     return res.status(400).json({ error: 'A title and valid year are required.' });
+  }
+
+  if (typeof image !== 'string' || !image.trim()) {
+    return res.status(400).json({ error: 'A poster image URL is required.' });
+  }
+
+  let posterUrl;
+  try {
+    posterUrl = new URL(image);
+  } catch {
+    return res.status(400).json({ error: 'Enter a valid poster image URL.' });
+  }
+  if (posterUrl.protocol !== 'http:' && posterUrl.protocol !== 'https:') {
+    return res.status(400).json({ error: 'Poster image URLs must use HTTP or HTTPS.' });
   }
 
   try {
@@ -153,7 +179,7 @@ app.post('/api/films', async (req, res) => {
         genre: genre ?? null,
         director: director ?? null,
         description: description ?? null,
-        image: image ?? null
+        image: image.trim()
       }
     });
     res.status(201).json(film);
