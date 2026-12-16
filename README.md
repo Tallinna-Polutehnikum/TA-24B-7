@@ -13,13 +13,13 @@ Built with HTML, CSS, and Vue.js. The backend uses JavaScript (Node.js) and Pris
 - Lets you add a movie to the current page by entering its details.
 - Simulates ticket purchases by saving selected seats in the database and marking booked seats as occupied; no payment is processed.
 - Holds selected seats for 15 minutes while the customer completes the demo checkout.
+- Searches the movie catalogue by film name.
 - Includes a button to scroll back to the top.
 
 ### Undone or planned
 - Developer mode
 - Slideshow banners on the home page
 - Screening schedules
-- search bar
 - Checkout and ticket payments
 - Sending tickets by email or as QR codes
 - Movie lists by genre

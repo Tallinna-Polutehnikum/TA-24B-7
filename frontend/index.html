@@ -16,7 +16,24 @@
     </form>
     <div id="app">
   <p v-if="moviesError" role="alert">{{ moviesError }}</p>
-  <div v-for="movie in movies">
+      <section class="movie-search" aria-labelledby="movie-search-heading">
+        <h2 id="movie-search-heading">Find a film</h2>
+        <label for="movie-search">Search by film name</label>
+        <input
+          id="movie-search"
+          v-model="searchQuery"
+          type="search"
+          placeholder="Type a film name..."
+          autocomplete="off"
+        >
+        <p class="movie-search-status" aria-live="polite">
+          Showing {{ filteredMovies.length }} of {{ movies.length }} films
+        </p>
+      </section>
+      <p v-if="searchQuery.trim() && filteredMovies.length === 0" class="empty-search" role="status">
+        No films found for "{{ searchQuery }}".
+      </p>
+      <div v-for="movie in filteredMovies" :key="movie.id">
     <h2>{{ movie.title }} ({{ movie.year }})</h2>
     <p><strong>Genre:</strong> {{ movie.genre }}</p>
     <p><strong>Director:</strong> {{ movie.director }}</p>

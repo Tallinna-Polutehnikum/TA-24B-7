@@ -9,9 +9,18 @@ Vue.createApp({
         description: '',
         image: ''
       },
+      searchQuery: '',
       movies: [],
       moviesError: ''
     };
+  },
+  computed: {
+    filteredMovies() {
+      const query = this.searchQuery.trim().toLowerCase();
+      if (!query) return this.movies;
+
+      return this.movies.filter(movie => movie.title.toLowerCase().includes(query));
+    }
   },
   mounted() {
     this.loadMovies();
