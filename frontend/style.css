@@ -1,167 +1,620 @@
+
+/* ===== LUXURY CINEMA THEME ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #111115;
-    color: white;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #101010;
+    color: #f5f0e5;
 }
+
+/* ===== HEADER ===== */
 
 header {
-    background: #08080a;
-    padding: 20px 6%;
-    border-bottom: 1px solid #333;
-}
-h2 {
-    font-size: 28px;
-    border-left: 5px solid #ed1c24;
-    padding-left: 15px;
+    background: #080808;
+    padding: 22px 7%;
+    border-bottom: 1px solid #a88746;
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
-.back-to-top {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    width: 48px;
-    height: 48px;
-    border: 0;
-    border-radius: 50%;
-    background: #ed1c24;
-    color: white;
-    font-size: 28px;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
-    transition: background-color 0.2s ease, transform 0.2s ease;
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.back-to-top:hover {
-    background: #ed1c24;
-    transform: translateY(-3px);
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
-.back-to-top:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 3px;
+.logo {
+    width: 55px;
+    height: 55px;
+    display: block;
+    border: 1px solid #806535;
+    border-radius: 10px;
 }
 
-p {
-    color: #dadada;
+header h1 {
+    color: #d6b66f;
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: #e6d6ad;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #d6b66f;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)),
+        linear-gradient(135deg, #342817, #080808 70%);
+    border-bottom: 1px solid #806535;
+}
+
+.hero-content h2 {
+    border: none;
+    color: #e2c47d;
+    font-size: 46px;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    color: #d0c6b1;
     font-size: 18px;
 }
 
-input {
-    background: #242428;
-    color: white;
-    border: 1px solid #555;
-    border-radius: 6px;
-    padding: 14px;
-    font-size: 15px;
-}
-.add-movie h2 {
-    font-size: 28px;
-    border-left: 5px solid #4ded1c;
-    padding-left: 15px;
-}
-.add-movie input {
-    background: #242428;
-    color: white;
-    border: 1px solid #555;
-    border-radius: 6px;
-    padding: 14px;
-    font-size: 15px;
-    margin-bottom: 10px;
-    width: 30%;
-}
-.add-movie button {
-    background: #15a36d;
-    color: white;
-    border: 0;
-    border-radius: 6px;
-    padding: 14px 20px;
-    font-size: 15px;
-    cursor: pointer;
+.hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 30px;
+    background: #b89550;
+    color: #100e09;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
 }
 
-.ticket-button {
-    float: right;
-    margin-top: -40px;
-    margin-right: 10px;
-    padding: 10px 25px;
-    background-color: #333;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.hero-button:hover {
+    background: #e1c47e;
+    transform: translateY(-3px);
 }
- 
+
+/* ===== MAIN CONTENT ===== */
+
+#app {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: #d6b66f;
+    font-size: 30px;
+    border-left: 4px solid #b89550;
+    padding-left: 15px;
+}
+
+.section-heading p {
+    color: #aaa08d;
+}
+
+/* ===== MOVIE CARDS ===== */
+
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+}
+
+.movie-card {
+    background: #191816;
+    border: 1px solid #59482b;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    border-color: #d6b66f;
+    box-shadow: 0 12px 30px rgba(184,149,80,0.15);
+}
+
+.movie-poster {
+    overflow: hidden;
+    background: #080808;
+}
+
+.movie-poster img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.4s;
+}
+
+.movie-card:hover .movie-poster img {
+    transform: scale(1.04);
+}
+
+.movie-details {
+    padding: 22px;
+}
+
+.movie-details h3 {
+    color: #e0c47e;
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.movie-year {
+    color: #b89550;
+    font-size: 15px;
+}
+
+.movie-details p {
+    color: #c7c0b2;
+    line-height: 1.6;
+}
+
+.movie-details strong {
+    color: #e4d3a9;
+}
+
+.movie-description {
+    min-height: 60px;
+}
+
+/* ===== TICKET BUTTON ===== */
+
+.ticket-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #b89550;
+    color: #100e09;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
 .ticket-button:hover {
-    background-color: #555;
+    background: #e1c47e;
+    transform: translateY(-2px);
+}
+
+/* ===== ADD MOVIE ===== */
+
+.add-movie {
+    background: #191816;
+    border: 1px solid #59482b;
+    border-radius: 8px;
+    padding: 34px;
+    margin: 60px 0 40px;
+}
+
+.add-movie h2 {
+    color: #d6b66f;
+    border-left: 4px solid #b89550;
+    padding-left: 15px;
+    margin: 0 0 28px;
+}
+
+.movie-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    max-width: 900px;
+}
+
+.form-group {
+    min-width: 0;
+}
+
+.form-group-wide {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e0c47e;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid #59482b;
+    border-radius: 4px;
+    padding: 13px 14px;
+    background: #0c0c0b;
+    color: #f5f0e5;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+}
+
+.poster-placeholder {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    min-height: 300px;
+    padding: 20px;
+    border: 1px solid #444;
+    background: linear-gradient(135deg, #242428, #08080a);
+    color: #dadada;
+    text-align: center;
 }
 
 .ticket {
     background: #222;
     color: white;
-    box-sizing: border-box;
-    width: min(400px, calc(100% - 32px));
+    border: 1px solid #59482b;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #d6b66f;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.add-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 14px 28px;
+    background: #b89550;
+    color: #100e09;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-button:hover {
+    background: #e1c47e;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    background: #080808;
+    border-top: 1px solid #806535;
+    text-align: center;
+    padding: 30px;
+}
+
+.footer p {
+    color: #a99d84;
+    font-size: 14px;
+}
+
+/* ===== BACK TO TOP ===== */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #e1c47e;
+    border-radius: 50%;
+    background: #b89550;
+    color: #100e09;
+    font-size: 26px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    background: #e1c47e;
+    transform: translateY(-4px);
+}
+
+/* ===== TICKET BOOKING ===== */
+
+.ticket {
+    background: #191816;
+    color: white;
+    width: min(680px, calc(100% - 32px));
     margin: 50px auto;
-    padding: 25px;
-    border-radius: 10px;
+    padding: 30px;
+    border: 1px solid #806535;
+    border-radius: 8px;
     text-align: center;
 }
 
 .ticket input,
 .ticket select {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.show-selection {
+    width: 100%;
+    margin: 24px 0;
+    padding: 22px;
     box-sizing: border-box;
-    padding: 10px;
-    width: 90%;
-    margin: 5px;
+    background: #141310;
+    border: 1px solid #806535;
+    border-radius: 10px;
 }
 
-.show-selection label {
+.show-selection h3 {
+    margin: 0 0 16px;
+    color: #e1c47e;
+    text-align: left;
+}
+
+.show-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.show-field {
+    text-align: left;
+}
+
+.show-field:first-child {
+    grid-column: 1 / -1;
+}
+
+.date-field .date-label {
+    margin-top: 14px;
+}
+
+.show-field label {
     display: block;
-    margin-top: 12px;
+    margin-bottom: 8px;
+    color: #d0c6b1;
+    font-size: 14px;
 }
 
-.ticket button {
-    background: #e63946;
-    color: white;
+.show-field input,
+.show-field select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 11px 14px;
+    background: #0c0c0b;
+    color: #f5f0e5;
+    border: 1px solid #59482b;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.show-field input:focus,
+.show-field select:focus {
+    outline: none;
+    border-color: #d6b66f;
+    box-shadow: 0 0 0 2px rgba(214, 182, 111, 0.12);
+}
+
+.payment-details {
+    margin: 24px 0;
+    padding: 22px;
+    background: #141310;
+    border: 1px solid #806535;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.payment-details h3 {
+    margin: 0;
+    color: #e1c47e;
+}
+
+.payment-note {
+    margin: 8px 0 16px;
+    color: #aaa08d;
+    font-size: 13px;
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.payment-field-wide {
+    grid-column: 1 / -1;
+}
+
+.payment-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d0c6b1;
+    font-size: 14px;
+}
+
+.payment-field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 11px 14px;
+    background: #0c0c0b;
+    color: #f5f0e5;
+    border: 1px solid #59482b;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.payment-field input:focus {
+    outline: none;
+    border-color: #d6b66f;
+    box-shadow: 0 0 0 2px rgba(214, 182, 111, 0.12);
+}
+
+.ticket-summary dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin: 16px 0 0;
+    text-align: left;
+}
+
+.ticket-summary dt {
+    color: #d0c6b1;
+    font-weight: bold;
+}
+
+.ticket-summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#pay-button {
+    margin-top: 16px;
+}
+
+.date-options {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(62px, 1fr));
+    gap: 8px;
+}
+
+.date-option {
+    min-height: 58px;
+    padding: 8px 4px;
+    background: #0c0c0b;
+    color: #d0c6b1;
+    border: 1px solid #59482b;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.date-option strong,
+.date-option span {
+    display: block;
+}
+
+.date-option strong {
+    color: #e1c47e;
+    font-size: 17px;
+}
+
+.date-option span {
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+.date-option:hover {
+    border-color: #d6b66f;
+}
+
+.date-option.selected {
+    background: #b89550;
+    border-color: #e1c47e;
+    color: #100e09;
+}
+
+.date-option.selected strong {
+    color: #100e09;
+}
+
+.ticket button:not(.seat) {
+    background: #b89550;
+    color: #100e09;
     border: none;
     padding: 12px 25px;
+    border-radius: 4px;
     cursor: pointer;
-    border-radius: 5px;
-}
-
-.ticket button:not(.seat):hover {
-    background: #c1121f;
 }
 
 .ticket button:disabled {
-    opacity: 1;
-}
-
-.ticket #buy-ticket:disabled {
-    cursor: not-allowed;
     opacity: 0.6;
+    cursor: not-allowed;
 }
 
+.ticket .back-to-movies {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 25px;
+    border-radius: 4px;
+    background: #b89550;
+    color: #100e09;
+    text-decoration: none;
+}
 
+.ticket .back-to-movies:hover {
+    background: #e1c47e;
+}
+
+/* ===== CINEMA SEATS ===== */
 
 .cinema {
-    box-sizing: border-box;
-    background: #181818;
-    padding: 25px 10px;
-    border-radius: 12px;
-    width: 100%;
-    margin: 20px auto;
+    background: #141310;
+    padding: 25px;
+    border: 1px solid #59482b;
+    border-radius: 8px;
     text-align: center;
 }
 
 .screen {
-    background: #ddd;
-    color: #222;
-    padding: 10px;
+    background: #e1c47e;
+    color: #100e09;
+    padding: 12px;
     margin: 10px 20px 35px;
     border-radius: 50% 50% 5px 5px;
-    box-shadow: 0 5px 15px #aaa;
     letter-spacing: 4px;
 }
 
@@ -173,13 +626,11 @@ input {
 }
 
 .seat {
-    box-sizing: border-box;
-    min-width: 0;
     width: 32px;
     height: 32px;
     padding: 0;
-    background: #e63946;
-    color: white;
+    background: #b89550;
+    color: #100e09;
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -191,10 +642,17 @@ input {
 
 .seat.selected {
     background: #2878cf;
+    color: white;
 }
 
 .seat.occupied {
-    background: #777;
+    background: #666;
+    cursor: not-allowed;
+}
+
+.seat.held {
+    background: #d97732;
+    color: #100e09;
     cursor: not-allowed;
 }
 
@@ -202,14 +660,14 @@ input {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
+    gap: 15px;
+    margin-top: 18px;
 }
 
 .seat-info span {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     font-size: 14px;
 }
 
@@ -220,7 +678,7 @@ input {
 }
 
 .legend-seat.available {
-    background: #e63946;
+    background: #b89550;
 }
 
 .legend-seat.selected {
@@ -228,22 +686,110 @@ input {
 }
 
 .legend-seat.occupied {
-    background: #777;
+    background: #666;
 }
 
-@media (max-width: 420px) {
-    .cinema {
-        padding: 20px 8px;
+.legend-seat.held {
+    background: #d97732;
+}
+
+.held-seat-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.held-seat-chip {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #d97732;
+    color: #100e09;
+    font-weight: bold;
+}
+
+.hold-notice {
+    margin: 18px 0 0;
+    padding: 12px;
+    background: rgba(217, 119, 50, 0.12);
+    border: 1px solid #d97732;
+    border-radius: 6px;
+    color: #f0c39b;
+}
+
+.hold-notice strong {
+    color: #fff0df;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 650px) {
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    #app {
+        padding: 0 15px;
+    }
+
+    .movie-list {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-poster img {
+        height: 420px;
+    }
+
+    .add-movie {
+        padding: 20px;
+    }
+
+    .movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-wide,
+    .add-button {
+        grid-column: 1;
     }
 
     .seats {
         grid-template-columns: repeat(8, minmax(0, 1fr));
-        gap: 4px;
+        gap: 5px;
     }
 
     .seat {
         width: 100%;
         height: auto;
         aspect-ratio: 1;
+    }
+
+    .show-selection {
+        padding: 16px;
+    }
+
+    .show-selection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-field-wide {
+        grid-column: 1;
+    }
+
+    .date-options {
+        grid-template-columns: repeat(4, minmax(58px, 1fr));
     }
 }

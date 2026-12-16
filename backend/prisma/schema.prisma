@@ -90,24 +90,39 @@ model Showtime {
   film      FilmShow   @relation(fields: [filmId], references: [id])
   hall      CinemaHall @relation(fields: [hallId], references: [id])
   tickets   Ticket[]
+  seatHolds SeatHold[]
 
+  @@unique([filmId, hallId, showDate, startTime])
   @@index([filmId])
   @@index([hallId])
   @@index([showDate, startTime])
-  @@unique([filmId, hallId, showDate, startTime])
   @@map("showtimes")
 }
 
 model Ticket {
-  id           Int      @id @default(autoincrement())
-  showtimeId   Int      @map("showtime_id")
-  seatNumber   Int      @map("seat_number")
-  customerName String?  @map("customer_name") @db.VarChar(100)
-  customerEmail String? @map("customer_email") @db.VarChar(150)
-  price        Decimal  @db.Decimal(6, 2)
-  showtime     Showtime @relation(fields: [showtimeId], references: [id])
+  id            Int      @id @default(autoincrement())
+  showtimeId    Int      @map("showtime_id")
+  seatNumber    Int      @map("seat_number")
+  customerName  String?  @map("customer_name") @db.VarChar(100)
+  customerEmail String?  @map("customer_email") @db.VarChar(150)
+  price         Decimal  @db.Decimal(6, 2)
+  showtime      Showtime @relation(fields: [showtimeId], references: [id])
 
   @@unique([showtimeId, seatNumber])
   @@index([showtimeId])
   @@map("tickets")
+}
+
+model SeatHold {
+  id         Int      @id @default(autoincrement())
+  showtimeId Int      @map("showtime_id")
+  seatNumber Int      @map("seat_number")
+  holdToken  String   @map("hold_token") @db.Char(36)
+  expiresAt  DateTime @map("expires_at") @db.DateTime(3)
+  showtime   Showtime @relation(fields: [showtimeId], references: [id])
+
+  @@unique([showtimeId, seatNumber])
+  @@index([holdToken])
+  @@index([expiresAt])
+  @@map("seat_holds")
 }

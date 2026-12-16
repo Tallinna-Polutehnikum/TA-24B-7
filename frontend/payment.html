@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment - Golden Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="./golden-cinema.svg">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./payment.js" defer></script>
+</head>
+<body>
+<header>
+    <img class="logo" src="./golden-cinema.svg" alt="Golden Cinema logo">
+    <h1>Golden Cinema - Payment</h1>
+</header>
+
+<main class="ticket">
+    <h2>Complete your booking</h2>
+    <section class="payment-details ticket-summary" aria-labelledby="summary-heading">
+        <h3 id="summary-heading">Your tickets</h3>
+        <dl>
+            <dt>Movie</dt>
+            <dd id="summary-movie"></dd>
+            <dt>Screening</dt>
+            <dd id="summary-screening"></dd>
+            <dt>Seats</dt>
+            <dd id="summary-seats"></dd>
+            <dt>Total</dt>
+            <dd>€<span id="summary-total"></span></dd>
+        </dl>
+        <p class="hold-notice">Your seats are held for 15 minutes. Time remaining: <strong id="hold-countdown">15:00</strong></p>
+    </section>
+
+    <form id="payment-form" class="payment-details" novalidate>
+        <h3>Payment details</h3>
+        <p class="payment-note">Demo checkout - card details are not saved or processed.</p>
+        <div class="payment-grid">
+            <div class="payment-field payment-field-wide">
+                <label for="card-name">Name on card</label>
+                <input id="card-name" type="text" autocomplete="cc-name" placeholder="Full name">
+            </div>
+            <div class="payment-field payment-field-wide">
+                <label for="card-number">Card number</label>
+                <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456">
+            </div>
+            <div class="payment-field">
+                <label for="card-expiry">Expiry date</label>
+                <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY">
+            </div>
+            <div class="payment-field">
+                <label for="card-cvc">CVC</label>
+                <input id="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123">
+            </div>
+        </div>
+        <button id="pay-button" type="submit">Pay and book tickets</button>
+    </form>
+
+    <p id="payment-message" role="status" aria-live="polite"></p>
+    <a class="back-to-movies" href="ticket.html">Back to seat selection</a>
+</main>
+</body>
+</html>

@@ -1,6 +1,11 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { parseShowtimeInput, isSameTime, isValidSeatSelection } = require('./ticket-utils');
+const {
+  parseShowtimeInput,
+  isSameTime,
+  isValidSeatSelection,
+  isValidHoldToken
+} = require('./ticket-utils');
 
 test('parses a valid showtime into database date and time values', () => {
   const showtime = parseShowtimeInput('  Example Movie  ', '2026-12-08', '18:30');
@@ -35,4 +40,10 @@ test('only accepts non-empty, unique seat numbers within the hall', () => {
   assert.equal(isValidSeatSelection([3, 3], 40), false);
   assert.equal(isValidSeatSelection([41], 40), false);
   assert.equal(isValidSeatSelection([1.5], 40), false);
+});
+
+test('only accepts UUID v4 seat hold tokens', () => {
+  assert.equal(isValidHoldToken('123e4567-e89b-42d3-a456-426614174000'), true);
+  assert.equal(isValidHoldToken('not-a-token'), false);
+  assert.equal(isValidHoldToken('123e4567-e89b-12d3-a456-426614174000'), false);
 });
