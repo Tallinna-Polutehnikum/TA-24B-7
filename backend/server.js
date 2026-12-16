@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const { PrismaClient } = require('@prisma/client');
+const { isValidEmail, sendTicketConfirmation } = require('./ticket-email');
 const {
   parseShowtimeInput,
   isSameTime,
@@ -128,7 +129,7 @@ async function reserveSeats(input, seatNumbers, holdToken, retry = false) {
   }
 }
 
-async function saveTickets(input, seatNumbers, holdToken, retry = false) {
+async function saveTickets(input, seatNumbers, holdToken, customerDetails, retry = false) {
   try {
     return await prisma.$transaction(async db => {
       const showtime = await findOrCreateShowtime(db, input);
@@ -159,7 +160,13 @@ async function saveTickets(input, seatNumbers, holdToken, retry = false) {
       if (conflictSeats.size) return { conflictSeats: [...conflictSeats] };
 
       await db.ticket.createMany({
-        data: seatNumbers.map(seatNumber => ({ showtimeId: showtime.id, seatNumber, price: showtime.price }))
+        data: seatNumbers.map(seatNumber => ({
+          showtimeId: showtime.id,
+          seatNumber,
+          customerName: customerDetails.name,
+          customerEmail: customerDetails.email,
+          price: showtime.price
+        }))
       });
       await db.seatHold.deleteMany({
         where: { showtimeId: showtime.id, seatNumber: { in: seatNumbers }, holdToken }
@@ -171,7 +178,9 @@ async function saveTickets(input, seatNumbers, holdToken, retry = false) {
       };
     }, { isolationLevel: 'ReadCommitted' });
   } catch (error) {
-    if (error.code === 'P2002' && !retry) return saveTickets(input, seatNumbers, holdToken, true);
+    if (error.code === 'P2002' && !retry) {
+      return saveTickets(input, seatNumbers, holdToken, customerDetails, true);
+    }
     throw error;
   }
 }
@@ -257,10 +266,18 @@ app.post('/api/tickets/holds', async (req, res) => {
 });
 
 app.post('/api/tickets', async (req, res) => {
-  const { title, date, time, seatNumbers, holdToken } = req.body ?? {};
+  const { title, date, time, seatNumbers, holdToken, customerName, customerEmail } = req.body ?? {};
   const showtimeInput = parseShowtimeInput(title, date, time);
   if (showtimeInput.error) {
     return res.status(400).json({ error: showtimeInput.error });
+  }
+  const name = typeof customerName === 'string' ? customerName.trim() : '';
+  if (!name || name.length > 100) {
+    return res.status(400).json({ error: 'Enter a name of 1 to 100 characters.' });
+  }
+  const email = typeof customerEmail === 'string' ? customerEmail.trim() : '';
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ error: 'Enter a valid email address (maximum 150 characters).' });
   }
   if (!isValidSeatSelection(seatNumbers, seatCount)) {
     return res.status(400).json({ error: `Select unique seat numbers from 1 to ${seatCount}.` });
@@ -270,14 +287,32 @@ app.post('/api/tickets', async (req, res) => {
   }
 
   try {
-    const result = await saveTickets(showtimeInput, seatNumbers, holdToken);
+    const customerDetails = { name, email };
+    const result = await saveTickets(showtimeInput, seatNumbers, holdToken, customerDetails);
     if (result.conflictSeats) {
       return res.status(409).json({
         error: 'Your seat hold expired or the seats are no longer available. Return to seat selection.',
         unavailableSeats: result.conflictSeats
       });
     }
-    return res.status(201).json(result);
+    try {
+      await sendTicketConfirmation({
+        ...customerDetails,
+        title: showtimeInput.title,
+        date,
+        time,
+        tickets: result.tickets,
+        totalPrice: result.totalPrice
+      });
+      return res.status(201).json({ ...result, emailSent: true });
+    } catch (emailError) {
+      console.error('Failed to send ticket confirmation email:', emailError.message);
+      return res.status(201).json({
+        ...result,
+        emailSent: false,
+        emailError: 'Confirmation email could not be sent. Check SMTP settings in backend/.env.'
+      });
+    }
   } catch (error) {
     if (error.code === 'P2002') {
       return res.status(409).json({

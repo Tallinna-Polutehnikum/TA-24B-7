@@ -33,11 +33,15 @@
 
     <form id="payment-form" class="payment-details" novalidate>
         <h3>Payment details</h3>
-        <p class="payment-note">Demo checkout - card details are not saved or processed.</p>
+        <p class="payment-note">Demo checkout - card details are not saved or processed. Your email is saved with the booking and used to send your ticket confirmation.</p>
         <div class="payment-grid">
             <div class="payment-field payment-field-wide">
                 <label for="card-name">Name on card</label>
-                <input id="card-name" type="text" autocomplete="cc-name" placeholder="Full name">
+                <input id="card-name" type="text" autocomplete="cc-name" maxlength="100" placeholder="Full name">
+            </div>
+            <div class="payment-field payment-field-wide">
+                <label for="customer-email">Email address for tickets</label>
+                <input id="customer-email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
             </div>
             <div class="payment-field payment-field-wide">
                 <label for="card-number">Card number</label>

@@ -99,6 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const customerEmail = get('customer-email');
+    const email = customerEmail.value.trim();
+    if (!customerEmail.validity.valid || email.length > 150) {
+      message.textContent = 'Enter a valid email address to receive your tickets.';
+      customerEmail.focus();
+      return;
+    }
+
     const digits = cardNumber.value.replace(/\D/g, '');
     if (digits.length < 16 || digits.length > 19) {
       message.textContent = 'Enter a valid card number.';
@@ -139,13 +147,18 @@ document.addEventListener('DOMContentLoaded', () => {
           date: booking.date,
           time: booking.time,
           seatNumbers: [...booking.seatNumbers].sort((a, b) => a - b),
-          holdToken: booking.holdToken
+          holdToken: booking.holdToken,
+          customerName: cardName.value.trim(),
+          customerEmail: email
         })
       });
       sessionStorage.removeItem('pendingTicket');
       clearInterval(countdownTimer);
       form.reset();
-      message.textContent = `Tickets saved for ${result.tickets.length} seat(s). Total: €${result.totalPrice}.`;
+      const bookingMessage = `Tickets saved for ${result.tickets.length} seat(s). Total: €${result.totalPrice}.`;
+      message.textContent = result.emailSent
+        ? `${bookingMessage} Confirmation sent to ${email}.`
+        : `${bookingMessage} ${result.emailError || 'The confirmation email could not be sent.'}`;
       form.hidden = true;
     } catch (error) {
       message.textContent = error.message;
