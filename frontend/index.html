@@ -30,21 +30,36 @@
   <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top">
   ↑
 </button>
-<div class="add-movie">
-  <h2>Add New Movie</h2>
-  <p>Title:</p>
-  <input v-model="newMovie.title" />
-  <p>Year:</p>
-  <input v-model="newMovie.year" />
-  <p>Genre:</p>
-  <input v-model="newMovie.genre" />
-  <p>Director:</p>
-  <input v-model="newMovie.director" />
-  <p>Description:</p>
-  <input v-model="newMovie.description" />
-  <p>Image URL:</p>
-  <input v-model="newMovie.image" />
-  <button type="button" @click="addMovie">Add Movie</button>
+  <section class="add-movie" aria-labelledby="add-movie-heading">
+    <h2 id="add-movie-heading">Add New Movie</h2>
+    <form class="movie-form" @submit.prevent="addMovie">
+      <div class="form-group">
+        <label for="movie-title">Title</label>
+        <input id="movie-title" v-model="newMovie.title" required />
+      </div>
+      <div class="form-group">
+        <label for="movie-year">Year</label>
+        <input id="movie-year" v-model="newMovie.year" type="number" min="1888" required />
+      </div>
+      <div class="form-group">
+        <label for="movie-genre">Genre</label>
+        <input id="movie-genre" v-model="newMovie.genre" required />
+      </div>
+      <div class="form-group">
+        <label for="movie-director">Director</label>
+        <input id="movie-director" v-model="newMovie.director" required />
+      </div>
+      <div class="form-group form-group-wide">
+        <label for="movie-description">Description</label>
+        <textarea id="movie-description" v-model="newMovie.description" rows="4" required></textarea>
+      </div>
+      <div class="form-group form-group-wide">
+        <label for="movie-image">Image URL</label>
+        <input id="movie-image" v-model="newMovie.image" type="url" />
+      </div>
+      <button class="add-button" type="submit">Add Movie</button>
+    </form>
+  </section>
 </div>
 </body>
 </html>

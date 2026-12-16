@@ -229,35 +229,50 @@ header h1 {
     background: #191816;
     border: 1px solid #59482b;
     border-radius: 8px;
-    padding: 30px;
-    margin: 60px 0;
+    padding: 34px;
+    margin: 60px 0 40px;
 }
 
 .add-movie h2 {
     color: #d6b66f;
     border-left: 4px solid #b89550;
     padding-left: 15px;
+    margin: 0 0 28px;
 }
 
 .movie-form {
-    max-width: 650px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    max-width: 900px;
 }
 
 .form-group {
-    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.form-group-wide {
+    grid-column: 1 / -1;
 }
 
 .form-group label {
     display: block;
     margin-bottom: 8px;
     color: #e0c47e;
+    font-size: 15px;
 }
 
 .form-group input,
 .form-group textarea {
+    box-sizing: border-box;
     width: 100%;
-    padding: 14px;
+    border: 1px solid #59482b;
+    border-radius: 4px;
+    padding: 13px 14px;
     background: #0c0c0b;
+    color: #f5f0e5;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
 }
 
 .poster-placeholder {
@@ -294,6 +309,8 @@ header h1 {
 }
 
 .add-button {
+    grid-column: 1 / -1;
+    justify-self: start;
     padding: 14px 28px;
     background: #b89550;
     color: #100e09;
@@ -512,6 +529,15 @@ header h1 {
 
     .add-movie {
         padding: 20px;
+    }
+
+    .movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-wide,
+    .add-button {
+        grid-column: 1;
     }
 
     .seats {

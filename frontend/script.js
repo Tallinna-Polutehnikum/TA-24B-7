@@ -50,6 +50,14 @@ Vue.createApp({
         }
 
         this.movies.push(savedMovie);
+        this.newMovie = {
+          title: '',
+          year: '',
+          genre: '',
+          director: '',
+          description: '',
+          image: ''
+        };
       } catch (error) {
         console.error(error);
         alert(`Could not save the movie: ${error.message}`);
