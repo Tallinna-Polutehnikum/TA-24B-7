@@ -5,29 +5,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const time = get('time');
   const seats = get('seats');
   const message = get('message');
-  const buyButton = get('buy-ticket');
-  const cardName = get('card-name');
-  const cardNumber = get('card-number');
-  const cardExpiry = get('card-expiry');
-  const cardCvc = get('card-cvc');
+  const paymentButton = get('continue-to-payment');
   let movie;
+  let pendingBooking;
 
   try {
     movie = JSON.parse(localStorage.getItem('selectedMovie') || 'null');
+    pendingBooking = JSON.parse(sessionStorage.getItem('pendingTicket') || 'null');
   } catch {
     movie = null;
+    pendingBooking = null;
   }
 
   if (!movie || typeof movie.title !== 'string' || !movie.title.trim()) {
     movieInfo.textContent = 'No movie selected. Return to the movie list to choose a movie.';
-    buyButton.disabled = true;
+    paymentButton.disabled = true;
     return;
   }
 
   movieInfo.textContent = movie.title;
+  let resumableBooking = pendingBooking &&
+    pendingBooking.title === movie.title.trim() &&
+    typeof pendingBooking.date === 'string' &&
+    typeof pendingBooking.time === 'string' &&
+    Array.isArray(pendingBooking.seatNumbers) &&
+    isValidHoldToken(pendingBooking.holdToken) &&
+    Date.parse(pendingBooking.holdExpiresAt) > Date.now()
+    ? pendingBooking
+    : null;
   const today = new Date();
   const todayValue = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  date.value = todayValue;
+  date.value = resumableBooking?.date || todayValue;
+  if (resumableBooking && /^\d{2}:\d{2}$/.test(resumableBooking.time)) {
+    time.value = resumableBooking.time;
+  }
 
   const dateOptions = get('date-options');
   const monthSelect = get('month');
@@ -38,8 +49,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const label = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     return `<option value="${value}">${label}</option>`;
   }).join('');
+  if (resumableBooking) {
+    const pendingMonth = resumableBooking.date.slice(0, 7);
+    if ([...monthSelect.options].some(option => option.value === pendingMonth)) {
+      monthSelect.value = pendingMonth;
+    } else {
+      resumableBooking = null;
+      date.value = todayValue;
+    }
+  }
 
-  function renderDates(monthValue) {
+  function renderDates(monthValue, preferredDate = '') {
     const [year, month] = monthValue.split('-').map(Number);
     const daysInMonth = new Date(year, month, 0).getDate();
     let firstAvailableDay = 1;
@@ -53,7 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const optionDate = new Date(year, month - 1, day);
         const value = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const weekday = optionDate.toLocaleDateString('en-US', { weekday: 'short' });
-        return `<button type="button" class="date-option${index === 0 ? ' selected' : ''}" data-date="${value}" aria-pressed="${index === 0}">
+        const isSelected = value === preferredDate || (!preferredDate && index === 0);
+        return `<button type="button" class="date-option${isSelected ? ' selected' : ''}" data-date="${value}" aria-pressed="${isSelected}">
           <strong>${day}</strong>
           <span>${weekday}</span>
         </button>`;
@@ -65,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  renderDates(monthSelect.value);
+  renderDates(monthSelect.value, resumableBooking?.date || '');
 
   seats.innerHTML = Array.from({ length: 40 }, (_, index) => {
     const row = Math.floor(index / 8) + 1;
@@ -75,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let selected = new Set();
   let occupied = new Set();
+  let held = new Set();
   let price = 8;
   let loading = false;
   let failed = false;
@@ -84,8 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const button of seats.children) {
       const number = Number(button.dataset.seat);
       button.classList.toggle('occupied', occupied.has(number));
+      button.classList.toggle('held', held.has(number));
       button.classList.toggle('selected', selected.has(number));
-      button.disabled = loading || failed || occupied.has(number);
+      button.disabled = loading || failed || occupied.has(number) || held.has(number);
+      button.title = held.has(number) ? 'Temporarily held for another checkout' : '';
+      const row = Math.ceil(number / 8);
+      const seatNumber = (number - 1) % 8 + 1;
+      button.setAttribute('aria-label',
+        `Row ${row}, seat ${seatNumber}${held.has(number) ? ', held for payment' : occupied.has(number) ? ', occupied' : ''}`);
       button.setAttribute('aria-pressed', String(selected.has(number)));
     }
 
@@ -95,7 +123,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function request(url, options) {
-    const response = await fetch(url, options);
+    let response;
+    try {
+      response = await fetch(url, options);
+    } catch (error) {
+      throw new Error(`Could not reach the cinema API: ${error.message} Start the backend and open the app at http://localhost:3000.`);
+    }
+
+    if (!(response.headers.get('content-type') || '').includes('application/json')) {
+      throw new Error('The cinema API returned a web page instead of JSON. Start the backend and open the app at http://localhost:3000.');
+    }
+
     const result = await response.json();
     if (!response.ok) {
       throw Object.assign(new Error(result.error || 'Request failed.'), { status: response.status });
@@ -108,17 +146,32 @@ document.addEventListener('DOMContentLoaded', () => {
     loading = true;
     selected.clear();
     occupied.clear();
+    held.clear();
+    paymentButton.disabled = true;
     render();
     message.textContent = 'Checking seat availability...';
 
     const query = new URLSearchParams({ title: movie.title.trim(), date: date.value, time: time.value });
+    const ownsCurrentHold = resumableBooking &&
+      resumableBooking.date === date.value && resumableBooking.time === time.value;
+    if (ownsCurrentHold) query.set('holdToken', resumableBooking.holdToken);
     try {
       const result = await request(`/api/tickets/seats?${query}`);
       if (currentRequest !== requestId) return;
       occupied = new Set(result.occupiedSeats);
+      held = new Set(result.heldSeats || []);
+      if (ownsCurrentHold) {
+        selected = new Set(result.ownHeldSeats || []);
+        if (!selected.size) {
+          resumableBooking = null;
+          sessionStorage.removeItem('pendingTicket');
+          message.textContent = 'Your 15-minute seat hold expired. Select your seats again.';
+        }
+      }
       price = Number(result.price);
       failed = false;
-      message.textContent = '';
+      if (selected.size) message.textContent = 'Your seats are still held for payment.';
+      else if (message.textContent === 'Checking seat availability...') message.textContent = '';
     } catch (error) {
       if (currentRequest === requestId) {
         failed = true;
@@ -127,80 +180,67 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       if (currentRequest === requestId) {
         loading = false;
+        paymentButton.disabled = false;
         render();
       }
     }
   }
 
-  async function buyTickets() {
+  function continueToPayment() {
     if (!selected.size) {
       message.textContent = 'Select at least one available seat.';
       return;
     }
-    if (!cardName.value.trim()) {
-      message.textContent = 'Enter the name on the card.';
-      cardName.focus();
+
+    if (!window.crypto || typeof window.crypto.randomUUID !== 'function') {
+      message.textContent = 'Secure seat holds are not supported in this browser.';
       return;
     }
 
-    const digits = cardNumber.value.replace(/\D/g, '');
-    if (digits.length < 16 || digits.length > 19) {
-      message.textContent = 'Enter a valid card number.';
-      cardNumber.focus();
-      return;
-    }
+    const reusingHold = Boolean(resumableBooking &&
+      resumableBooking.date === date.value && resumableBooking.time === time.value);
+    const holdToken = reusingHold ? resumableBooking.holdToken : window.crypto.randomUUID();
+    const booking = {
+      title: movie.title.trim(),
+      date: date.value,
+      time: time.value,
+      seatNumbers: [...selected].sort((a, b) => a - b),
+      price,
+      holdToken
+    };
 
-    const expiryMatch = cardExpiry.value.match(/^(\d{2})\/(\d{2})$/);
-    if (!expiryMatch) {
-      message.textContent = 'Enter the expiry date as MM/YY.';
-      cardExpiry.focus();
-      return;
-    }
-    const month = Number(expiryMatch[1]);
-    const year = 2000 + Number(expiryMatch[2]);
-    const now = new Date();
-    if (month < 1 || month > 12 || year < now.getFullYear() ||
-      (year === now.getFullYear() && month < now.getMonth() + 1)) {
-      message.textContent = 'Enter a valid, unexpired card.';
-      cardExpiry.focus();
-      return;
-    }
-
-    if (!/^\d{3,4}$/.test(cardCvc.value)) {
-      message.textContent = 'Enter a valid CVC.';
-      cardCvc.focus();
-      return;
-    }
-
-    buyButton.disabled = true;
-    message.textContent = 'Saving your tickets...';
     try {
-      const result = await request('/api/tickets', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: movie.title.trim(),
-          date: date.value,
-          time: time.value,
-          seatNumbers: [...selected].sort((a, b) => a - b)
-        })
-      });
-      selected.clear();
-      await loadSeats();
-      cardName.value = '';
-      cardNumber.value = '';
-      cardExpiry.value = '';
-      cardCvc.value = '';
-      message.textContent = `Tickets saved for ${result.tickets.length} seat(s). Total: €${result.totalPrice}.`;
-    } catch (error) {
-      message.textContent = error.message;
-      if (error.status === 409) {
-        await loadSeats();
-        message.textContent = error.message;
-      }
-    } finally {
-      buyButton.disabled = false;
+      if (!reusingHold) sessionStorage.setItem('pendingTicket', JSON.stringify(booking));
+    } catch {
+      message.textContent = 'Could not save your selection for checkout. Please try again.';
+      return;
     }
+
+    paymentButton.disabled = true;
+    message.textContent = 'Holding your seats for 15 minutes...';
+    request('/api/tickets/holds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(booking)
+    }).then(result => {
+      booking.holdExpiresAt = result.expiresAt;
+      sessionStorage.setItem('pendingTicket', JSON.stringify(booking));
+      window.location.href = 'payment.html';
+    }).catch(async error => {
+      message.textContent = error.message || 'Could not hold your seats. Please try again.';
+      if (error.status === 409) {
+        const errorMessage = message.textContent;
+        await loadSeats();
+        message.textContent = errorMessage;
+      }
+      if (!reusingHold) sessionStorage.removeItem('pendingTicket');
+      paymentButton.disabled = false;
+    });
+  }
+
+  function isValidHoldToken(token) {
+    return typeof token === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token);
   }
 
   seats.addEventListener('click', event => {
@@ -226,17 +266,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSeats();
   });
   time.addEventListener('change', loadSeats);
-  cardNumber.addEventListener('input', () => {
-    const digits = cardNumber.value.replace(/\D/g, '').slice(0, 19);
-    cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-  });
-  cardExpiry.addEventListener('input', () => {
-    const digits = cardExpiry.value.replace(/\D/g, '').slice(0, 4);
-    cardExpiry.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-  });
-  cardCvc.addEventListener('input', () => {
-    cardCvc.value = cardCvc.value.replace(/\D/g, '').slice(0, 4);
-  });
-  buyButton.addEventListener('click', buyTickets);
+  paymentButton.addEventListener('click', continueToPayment);
   loadSeats();
 });

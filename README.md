@@ -12,6 +12,7 @@ Built with HTML, CSS, and Vue.js. The backend uses JavaScript (Node.js) and Pris
 - Displays movie titles, release years, genres, directors, posters, and descriptions.
 - Lets you add a movie to the current page by entering its details.
 - Simulates ticket purchases by saving selected seats in the database and marking booked seats as occupied; no payment is processed.
+- Holds selected seats for 15 minutes while the customer completes the demo checkout.
 - Includes a button to scroll back to the top.
 
 ### Undone or planned
@@ -31,6 +32,7 @@ In Windows PowerShell, use `npm.cmd` instead of `npm` to avoid PowerShell's scri
 2. From the repository root, start the MySQL database with `docker compose up -d`. If port 3306 is already in use, set a different host port first (for example, `$env:MYSQL_PORT = "3307"` in PowerShell) and use that same port in both database URLs in `backend/.env`.
 3. In `backend/`, copy `.env.example` to `.env` (in PowerShell, run `Copy-Item .env.example .env`), then install dependencies with `npm.cmd install` (or `npm install` on macOS/Linux). The regular URL uses the application user; the separate root URL is only for Prisma's local migration shadow database, which Compose initializes separately.
 4. Run `npm.cmd run db:migrate -- --name init` to create the tables from the Prisma schema.
+   Existing databases should run `npm.cmd run db:migrate` to apply new migrations such as temporary seat holds.
 5. Run `npm.cmd run db:seed` to reset and load demo records, including the built-in movies, 120 showtimes, and 360 tickets. To refresh the catalogue and remove films without poster URLs while preserving the rest of the database, run `npm.cmd run db:seed:catalogue` instead.
 6. Run `npm.cmd start` in `backend/`, then open `http://localhost:3000`.
 

@@ -500,6 +500,28 @@ header h1 {
     box-shadow: 0 0 0 2px rgba(214, 182, 111, 0.12);
 }
 
+.ticket-summary dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin: 16px 0 0;
+    text-align: left;
+}
+
+.ticket-summary dt {
+    color: #d0c6b1;
+    font-weight: bold;
+}
+
+.ticket-summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#pay-button {
+    margin-top: 16px;
+}
+
 .date-options {
     display: grid;
     grid-template-columns: repeat(7, minmax(62px, 1fr));
@@ -628,6 +650,12 @@ header h1 {
     cursor: not-allowed;
 }
 
+.seat.held {
+    background: #d97732;
+    color: #100e09;
+    cursor: not-allowed;
+}
+
 .seat-info {
     display: flex;
     justify-content: center;
@@ -659,6 +687,38 @@ header h1 {
 
 .legend-seat.occupied {
     background: #666;
+}
+
+.legend-seat.held {
+    background: #d97732;
+}
+
+.held-seat-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.held-seat-chip {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #d97732;
+    color: #100e09;
+    font-weight: bold;
+}
+
+.hold-notice {
+    margin: 18px 0 0;
+    padding: 12px;
+    background: rgba(217, 119, 50, 0.12);
+    border: 1px solid #d97732;
+    border-radius: 6px;
+    color: #f0c39b;
+}
+
+.hold-notice strong {
+    color: #fff0df;
 }
 
 /* ===== MOBILE ===== */
